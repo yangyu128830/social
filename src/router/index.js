@@ -5,6 +5,7 @@ import SocialIndex from '@/SocialIndex'
 import SocialDetail from '@/SocialDetail'
 import SocialPost from '@/SocialPost'
 import LoginRegister from '@/LoginRegister'
+import GameZone from '@/GameZone'
 
 Vue.use(Router)
 
@@ -73,6 +74,15 @@ export default new Router({
       component: SocialPost,
       meta: {
         title: '这是个圈子',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/game-zone',
+      name: 'GameZone',
+      component: GameZone,
+      meta: {
+        title: '游戏专区',
         keepAlive: false
       }
     }
