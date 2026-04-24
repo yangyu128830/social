@@ -12,7 +12,7 @@
             <router-link :to="{ name: 'circle', params: { circleId: 1 }}" class="Nav-Link" :class="{ active: isActiveNav('circle') }">首页</router-link>
           </li>
           <li class="Nav-Item">
-            <a href="javascript:;" class="Nav-Link">游戏专区</a>
+            <router-link :to="{ name: 'GameZone' }" class="Nav-Link" :class="{ active: isActiveNav('GameZone') }">游戏专区</router-link>
           </li>
           <li class="Nav-Item">
             <a href="javascript:;" class="Nav-Link">攻略中心</a>
