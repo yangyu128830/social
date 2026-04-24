@@ -432,6 +432,7 @@ export default {
           gameId: 1,
           title: '4.6版本新角色那维莱特攻略分享，配队思路详解',
           excerpt: '作为4.0版本推出的五星水属性角色，那维莱特一直以来都是深渊中的常客。本文将详细讲解他的配队思路和输出手法...',
+          fullContent: '<p>作为4.0版本推出的五星水属性角色，那维莱特一直以来都是深渊中的常客。本文将详细讲解他的配队思路和输出手法，帮助大家更好地使用这位角色。</p><p><br></p><h4>一、角色定位与核心机制</h4><p>那维莱特是一名五星水属性法器角色，定位为主C。他的核心机制是通过元素战技和元素爆发积攒"章印"，当章印达到3层时，可以释放强力的重击输出。</p><p><br></p><h4>二、推荐配队</h4><p><strong>1. 纯水队（推荐）</strong></p><ul><li>那维莱特（主C）</li><li>芙宁娜（副C/增伤）</li><li>白术（治疗/护盾）</li><li>万叶（增伤/聚怪）</li></ul><p><br></p><p><strong>2. 双水双风队</strong></p><ul><li>那维莱特（主C）</li><li>心海（治疗/脱手）</li><li>万叶（增伤/聚怪）</li><li>砂糖（精通拐/充能）</li></ul><p><br></p><h4>三、输出手法</h4><p>1. 先开元素战技获取水元素附魔</p><p>2. 按3次蓄力攻击积攒章印</p><p>3. 开启元素爆发</p><p>4. 持续蓄力输出</p><p><br></p><p>希望这篇攻略对大家有所帮助！有问题可以在评论区提问~</p>',
           images: [
             'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20character%20guide%20strategy%20screenshot&image_size=square_hd'
           ],
@@ -449,6 +450,7 @@ export default {
           gameId: 1,
           title: '萌新求助！刚入坑应该抽什么角色？',
           excerpt: '大家好，我是刚入坑的萌新，现在有30抽，请问应该等什么角色比较好？目前只有御四家...',
+          fullContent: '<p>大家好，我是刚入坑的萌新，现在有30抽，请问应该等什么角色比较好？目前只有御四家，感觉打怪有点吃力。</p><p><br></p><p>现在池子里面的角色我都不太了解，有没有大佬推荐一下？</p><p><br></p><p>另外，我应该优先升级哪个角色呢？是先把一个角色拉满，还是均衡发展？</p><p><br></p><p>求大佬指点！</p>',
           images: [],
           tagType: 'question',
           tagName: '求助',
@@ -464,6 +466,7 @@ export default {
           gameId: 1,
           title: '4.6版本深渊12层满星配队分享，零氪也能过',
           excerpt: '本期深渊相对简单，分享一下我的零氪满星配队思路。上半用的是那维莱特纯水队，下半用的是妮绽放...',
+          fullContent: '<p>本期深渊相对简单，分享一下我的零氪满星配队思路。</p><p><br></p><h4>上半：那维莱特纯水队</h4><p>那维莱特（主C）+ 芙宁娜（副C）+ 白术（治疗）+ 万叶（增伤）</p><p><br></p><p>输出手法：那维莱特开E后，蓄力输出，芙宁娜E技能持续挂水，万叶QE增伤，白术确保生存。</p><p><br></p><h4>下半：妮绽放队</h4><p>妮露（核心）+ 草主（挂草）+ 柯莱（挂草）+ 心海（治疗/挂水）</p><p><br></p><p>这个队伍操作简单，伤害高，非常适合零氪玩家。</p><p><br></p><p>希望对大家有帮助！</p>',
           images: [
             'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20abyss%20floor%20gameplay%20screenshot&image_size=square_hd',
             'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20team%20composition%20strategy&image_size=square_hd'
@@ -482,6 +485,7 @@ export default {
           gameId: 2,
           title: 'S37赛季最强射手排行，马可波罗登顶',
           excerpt: '新赛季更新后，射手环境发生了很大变化。经过一周的实战测试，我整理出了当前版本的T0-T3射手排行...',
+          fullContent: '<p>新赛季更新后，射手环境发生了很大变化。经过一周的实战测试，我整理出了当前版本的T0-T3射手排行。</p><p><br></p><h4>T0 射手</h4><p><strong>马可波罗</strong>：本赛季真伤机制优化后，马可波罗的清线和打肉能力都大幅提升，配上攻速铭文后前期对线也不弱。</p><p><br></p><p><strong>公孙离</strong>：灵活的机动性和多段位移让她在这个版本依然强势，尤其是在配合大乔体系时。</p><p><br></p><h4>T1 射手</h4><p>孙尚香、狄仁杰、李元芳</p><p><br></p><h4>T2 射手</h4><p>后羿、伽罗、鲁班七号</p><p><br></p><h4>T3 射手</h4><p>黄忠、成吉思汗</p><p><br></p><p>以上是我的个人看法，欢迎大家在评论区讨论！</p>',
           images: [],
           tagType: 'strategy',
           tagName: '攻略',
@@ -601,7 +605,7 @@ export default {
       this.selectedTopicTag = tag
     },
     viewTopic: function (topic) {
-      console.log('查看话题:', topic.title)
+      this.$router.push({ name: 'GameTopicDetail', params: { gameId: this.gameId, topicId: topic.id } })
     },
     showCreateTopicModal: function () {
       this.isShowCreateModal = true
