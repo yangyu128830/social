@@ -4,6 +4,7 @@ import Index from '@/Index'
 import SocialIndex from '@/SocialIndex'
 import SocialDetail from '@/SocialDetail'
 import SocialPost from '@/SocialPost'
+import LoginRegister from '@/LoginRegister'
 
 Vue.use(Router)
 
@@ -27,6 +28,24 @@ export default new Router({
       component: Index,
       meta: {
         title: '这是个圈子',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginRegister,
+      meta: {
+        title: '登录',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: LoginRegister,
+      meta: {
+        title: '注册',
         keepAlive: false
       }
     },

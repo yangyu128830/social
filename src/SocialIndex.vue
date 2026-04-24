@@ -34,7 +34,36 @@
     },
     data () {
       return {
-        HdInfoData: {},
+        HdInfoData: {
+          id: 1,
+          game_id: 1001,
+          name: '游戏社区',
+          description: '欢迎来到游戏社区，分享游戏心得，讨论游戏攻略',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20community%20logo%20icon&image_size=square',
+          is_joined: true,
+          is_admin: false,
+          shop_url: 'https://example.com/shop',
+          adminUserInfo: [
+            {
+              id: 101,
+              uuid: 'admin001',
+              nickname: '超级管理员',
+              photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20admin%20character&image_size=square'
+            },
+            {
+              id: 102,
+              uuid: 'admin002',
+              nickname: '版主小明',
+              photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20moderator%20character&image_size=square'
+            },
+            {
+              id: 103,
+              uuid: 'admin003',
+              nickname: '攻略达人',
+              photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20expert%20gamer&image_size=square'
+            }
+          ]
+        },
         isShow: false,
         scrolled: false,
         isSiH: true,
