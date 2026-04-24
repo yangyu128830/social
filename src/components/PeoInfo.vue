@@ -100,6 +100,6 @@ export default {
   }
 }
 </script>
-<style scoped>
-  @import '../sass/stylesheets/SocialPeoInfo.css'
+<style>
+@import '../sass/stylesheets/SocialPeoInfo.css';
 </style>

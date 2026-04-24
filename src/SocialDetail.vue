@@ -926,5 +926,5 @@
 </script>
 
 <style>
-  @import './sass/stylesheets/SocialDetail.css'
+@import './sass/stylesheets/SocialDetail.css';
 </style>

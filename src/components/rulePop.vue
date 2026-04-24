@@ -320,6 +320,6 @@ export default {
   }
 }
 </script>
-<style scoped>
-  @import '../sass/stylesheets/SocialPop.css'
+<style>
+@import '../sass/stylesheets/SocialPop.css';
 </style>

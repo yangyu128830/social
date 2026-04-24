@@ -335,5 +335,5 @@
 </script>
 
 <style>
-  @import './sass/stylesheets/SocialPost.css'
+@import './sass/stylesheets/SocialPost.css';
 </style>

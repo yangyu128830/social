@@ -38,6 +38,6 @@ export default {
   }
 }
 </script>
-<style scoped>
-  @import '../sass/stylesheets/LoginPop.css'
+<style>
+@import '../sass/stylesheets/LoginPop.css';
 </style>

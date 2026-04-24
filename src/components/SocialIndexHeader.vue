@@ -85,6 +85,6 @@
     }
   }
 </script>
-<style scoped>  
-    @import '../sass/stylesheets/SocialIndexHeader.css'
+<style>
+@import '../sass/stylesheets/SocialIndexHeader.css';
 </style>

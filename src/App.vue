@@ -1,8 +1,8 @@
 <template>
-  <div id="app">
+  <div>
     <input type="hidden" id="pdLogin" value="sdd"/>
     <SiteHeader v-if="!isLoginPage"></SiteHeader>
-    <div class="app-wrapper clearfix" :class="{ 'has-header': !isLoginPage }">
+    <div id="app" class="app clearfix" :class="siteHeaderClass">
       <router-view :key="key"></router-view>
     </div>
   </div>
@@ -21,6 +21,9 @@ export default {
     },
     isLoginPage () {
       return this.$route.name === 'login' || this.$route.name === 'register'
+    },
+    siteHeaderClass () {
+      return !this.isLoginPage ? 'has-site-header' : ''
     }
   },
   mounted () {
@@ -42,21 +45,12 @@ export default {
 }
 </script>
 
-<style >
-   @import './sass/stylesheets/SocialPublic.css'
+<style>
+@import './sass/stylesheets/SocialPublic.css';
+</style>
 
-#app {
-  width: 100%;
-  min-height: 100vh;
-}
-
-.app-wrapper {
-  width: 1002px;
-  margin: 0 auto;
-  padding-top: 30px;
-}
-
-.app-wrapper.has-header {
+<style>
+.app.has-site-header {
   padding-top: 90px;
 }
 </style>
