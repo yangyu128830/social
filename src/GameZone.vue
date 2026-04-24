@@ -107,7 +107,7 @@
                 </div>
               </div>
               <div class="GameActions">
-                <button class="EnterGameBtn">进入专区</button>
+                <button class="EnterGameBtn" @click.stop="enterGameZone(game)">进入专区</button>
               </div>
             </div>
           </div>
@@ -664,6 +664,9 @@ export default {
     selectGame (game) {
       this.selectedGame = game
       this.selectedTopicTag = 'all'
+    },
+    enterGameZone (game) {
+      this.$router.push({ name: 'GameDetail', params: { gameId: game.id } })
     },
     filterTopics (tag) {
       this.selectedTopicTag = tag
