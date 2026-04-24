@@ -1,8 +1,8 @@
 <template>
   <div>
-    <input type="hidden" id="pdLogin" value="sdd"/>
+    <input type="hidden" id="pdLogin" :value="pdLoginValue"/>
     <SiteHeader v-if="!isLoginPage"></SiteHeader>
-    <div id="app" class="app clearfix" :class="siteHeaderClass">
+    <div id="app" :class="appContainerClass">
       <router-view :key="key"></router-view>
     </div>
   </div>
@@ -15,31 +15,44 @@ export default {
   components: {
     SiteHeader
   },
+  data () {
+    return {
+      pdLoginValue: 'false'
+    }
+  },
   computed: {
     key () {
-      return this.$route.name !== undefined ? this.$route.name + +new Date() : this.$route + +new Date()
+      return this.$route.name ? this.$route.name + '-' + Date.now() : 'route-' + Date.now()
     },
     isLoginPage () {
       return this.$route.name === 'login' || this.$route.name === 'register'
     },
-    siteHeaderClass () {
-      return !this.isLoginPage ? 'has-site-header' : ''
+    appContainerClass () {
+      var classes = ['app', 'clearfix']
+      if (!this.isLoginPage) {
+        classes.push('has-site-header')
+      }
+      return classes.join(' ')
     }
   },
   mounted () {
     this.initLoginState()
-    const s = document.createElement('script')
-    s.type = 'text/javascript'
-    s.src = 'http://static.snail.com/js/stone/v2/statistics_ty_v2.source.js'
-    document.body.appendChild(s)
-  },
-  created: function () {
-    this.initLoginState()
+    this.loadStatisticsScript()
   },
   methods: {
     initLoginState () {
-      const isLogin = localStorage.getItem('isLogin') === 'true'
-      document.getElementById('pdLogin').value = isLogin ? 'true' : 'false'
+      this.pdLoginValue = localStorage.getItem('isLogin') === 'true' ? 'true' : 'false'
+    },
+    loadStatisticsScript () {
+      if (document.getElementById('statistics-script')) {
+        return
+      }
+      var s = document.createElement('script')
+      s.id = 'statistics-script'
+      s.type = 'text/javascript'
+      s.src = 'https://static.snail.com/js/stone/v2/statistics_ty_v2.source.js'
+      s.async = true
+      document.body.appendChild(s)
     }
   }
 }
@@ -51,6 +64,6 @@ export default {
 
 <style>
 .app.has-site-header {
-  padding-top: 90px;
+  padding-top: 60px;
 }
 </style>
