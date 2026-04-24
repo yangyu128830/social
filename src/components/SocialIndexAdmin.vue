@@ -229,6 +229,6 @@ export default {
   }
 }
 </script>
-<style scoped>
-   @import '../sass/stylesheets/SocialIndexAdmin.css'
+<style>
+@import '../sass/stylesheets/SocialIndexAdmin.css';
 </style>

@@ -94,7 +94,6 @@ export default {
     pagination: pagination
   },
   watch: {
-    currentPage: 'requestData',
     list: {
       handler: function (val, oldval) {
         // console.log(val)
@@ -102,7 +101,6 @@ export default {
     }
   },
   ready () {
-    this.requestData()
     window.addEventListener('scroll', this.handleScroll)
   },
   destroyed () {
@@ -199,45 +197,24 @@ export default {
   },
   methods: {
     ShowLoginPop: function () {
-      document.getElementById('login_pop').style.display = 'block'
-      document.getElementById('stone_mask').style.display = 'block'
+      this.$router.push({ name: 'login' })
     },
     // Join quanzi
     JoinQz: function (qzId, temp) {
-      if (document.getElementById('pdLogin').value === 'true') {
-        let JoinUrl = '//moment.snail.com/api/v1/circle/join'
-        this.JoinState(qzId, JoinUrl, 'join', temp)
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      if (isLogin) {
+        this.list[temp].circle_is_joined = true
       } else {
-        // alert('清闲登陆1')
         this.ShowLoginPop()
       }
     },
     QuitQz: function (qzId, temp) {
-      if (document.getElementById('pdLogin').value === 'true') {
-        let QuitUrl = '//moment.snail.com/api/v1/circle/leave'
-        this.JoinState(qzId, QuitUrl, 'quit', temp)
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      if (isLogin) {
+        this.list[temp].circle_is_joined = false
       } else {
         this.ShowLoginPop()
       }
-    },
-    JoinState: function (qzId, url, flag, temp) {
-      const vm = this
-      vm.$http({
-        url: url,
-        method: 'jsonp',
-        params: {'circle_id': qzId},
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (flag === 'join') {
-          this.list[temp].circle_is_joined = true
-        } else if (flag === 'quit') {
-          this.list[temp].circle_is_joined = false
-        }
-      })
     },
     more: function () {
       if (this.drownReflush === true) {
@@ -306,71 +283,17 @@ export default {
       this.goTop()
     },
     ShowHtml: function (page) {
-      const vm = this
-      const Jdata = {
-        'page': page
-      }
-      vm.$http({
-        url: '//moment.snail.com/api/v1/post/list-of-hot-circle-post',
-        method: 'jsonp',
-        params: Jdata,
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['flag'] = false
-          res.data.list[i]['showindex'] = 0
-          this.list.push(res.data.list[i])
-        }
-        this.all = res.data.totalPage
-        if (res.data.totalPage === 0 || res.data.totalPage < 2) {
-          this.all = 1
-          this.load = false
-          this.drownReflushText = true
-          this.drownReflush = false
-        } else {
-          this.load = false
-          this.drownReflush = true
-          this.drownReflushText = true
-        }
-      })
+      this.cur = page
+      this.load = false
+      this.drownReflush = false
+      this.drownReflushText = true
     }
   },
   created: function () {
-    this.circleId = this.$route.params.circleId
-    window.addEventListener('scroll', this.handleScroll)
-    const vm = this
-    const Jdata = {
-      'page': 1
-    }
-    vm.$http({
-      url: '//moment.snail.com/api/v1/post/list-of-hot-circle-post',
-      method: 'jsonp',
-      params: Jdata,
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      for (var i in res.data.list) {
-        res.data.list[i]['flag'] = false
-        res.data.list[i]['showindex'] = 0
-      }
-      this.list = res.data.list
-      this.all = res.data.totalPage
-      if (res.data.totalPage === 0 || res.data.totalPage < 2) {
-        this.all = 1
-        this.drownReflush = false
-        this.drownReflushText = false
-      }
-    })
+    this.circleId = this.$route.params.circleId || 1
   }
 }
 </script>
-<style scoped>
-   @import '../sass/stylesheets/IndexList.css'
+<style>
+@import '../sass/stylesheets/IndexList.css';
 </style>

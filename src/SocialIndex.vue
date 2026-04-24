@@ -116,29 +116,8 @@
       window.removeEventListener('scroll', this.handleScroll)
     },
     created: function () {
-      this.circleId = this.$route.params.circleId
+      this.circleId = this.$route.params.circleId || 1
       window.addEventListener('scroll', this.handleScroll)
-      var vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/circle/info',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (res.data.code === 200) {
-          this.HdInfoData = res.data.info
-          console.log(res.data)
-        } else if (res.data.code === 404) {
-          var url = 'http://stone.snail.com/error/404.html?from=circle&type=1'
-          window.location.href = url
-        }
-      })
     }
   }
 </script>

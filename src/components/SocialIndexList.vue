@@ -85,7 +85,6 @@ export default {
     EnlargePicture: EnlargePicture
   },
   watch: {
-    currentPage: 'requestData',
     list: {
       handler: function (val, oldval) {
         // console.log(val)
@@ -93,7 +92,6 @@ export default {
     }
   },
   ready () {
-    this.requestData()
     window.addEventListener('scroll', this.handleScroll)
   },
   destroyed () {
@@ -289,86 +287,17 @@ export default {
       this.$refs.page.send(1)
     },
     ShowHtml: function (order, page) {
-      const vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/post/list-of-circle-post',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId,
-          'tag_id': this.tags,
-          'order': order,
-          'page': page,
-          'pagesize': this.pageSize
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['flag'] = false
-          res.data.list[i]['showindex'] = 0
-        }
-        this.list = res.data.list
-        this.all = res.data.totalPage
-        if (res.data.totalPage === 0) {
-          this.all = 1
-        }
-      })
+      this.cur = page
+      this.ordername = order === 'hot' ? '热门排序' : '时间排序'
     }
   },
   created: function () {
-    this.circleId = this.$route.params.circleId
-    // this.circleId = 8
-    window.addEventListener('scroll', this.handleScroll)
-    const vm = this
-    const Jdata = {
-      'circle_id': this.circleId,
-      'tag_id': this.tags,
-      'order': this.order,
-      'page': 1,
-      'pagesize': this.pageSize
-    }
-    vm.$http({
-      url: '//moment.snail.com/api/v1/post/list-of-circle-post',
-      method: 'jsonp',
-      params: Jdata,
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      for (var i in res.data.list) {
-        res.data.list[i]['flag'] = false
-        res.data.list[i]['showindex'] = 0
-      }
-      this.list = res.data.list
-      this.all = res.data.totalPage
-      if (res.data.totalPage === 0) {
-        this.all = 1
-      }
-    })
-    vm.$http({
-      url: '//moment.snail.com/api/v1/circle/all-tags',
-      method: 'jsonp',
-      params: {
-        'circle_id': this.circleId
-      },
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      this.allTags = res.body.tags
-    })
+    this.circleId = this.$route.params.circleId || 1
   }
 }
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-   @import '../sass/stylesheets/SocialIndexList.css'
+<style>
+@import '../sass/stylesheets/SocialIndexList.css';
 </style>

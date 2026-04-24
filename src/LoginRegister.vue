@@ -223,5 +223,5 @@ export default {
 </script>
 
 <style>
-  @import './sass/stylesheets/LoginRegister.css'
+@import './sass/stylesheets/LoginRegister.css';
 </style>
