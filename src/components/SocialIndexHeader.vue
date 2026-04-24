@@ -51,15 +51,15 @@
     },
     methods: {
       ShowLoginPop: function () {
-        document.getElementById('login_pop').style.display = 'block'
-        document.getElementById('stone_mask').style.display = 'block'
+        this.$router.push({ name: 'login' })
       },
       dataDetails: function () {
         this.joinText = '退出'
       },
       // 发起讨论
       goDiscussion: function (qzId) {
-        if (document.getElementById('pdLogin').value === 'true') {
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (isLogin) {
           this.$router.push({name: 'SocialPost', params: {circleId: qzId}})
         } else {
           this.ShowLoginPop()
@@ -67,42 +67,22 @@
       },
       // Join quanzi
       JoinQz: function (qzId, temp) {
-        if (document.getElementById('pdLogin').value === 'true') {
-          let JoinUrl = '//moment.snail.com/api/v1/circle/join'
-          this.JoinState(qzId, JoinUrl, 'join', temp)
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (isLogin) {
+          this.HdInfoData.is_joined = true
         } else {
           this.ShowLoginPop()
         }
       },
       QuitQz: function (qzId, temp) {
-        if (document.getElementById('pdLogin').value === 'true') {
-          let QuitUrl = '//moment.snail.com/api/v1/circle/leave'
-          this.JoinState(qzId, QuitUrl, 'quit', temp)
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (isLogin) {
+          this.HdInfoData.is_joined = false
         } else {
           this.ShowLoginPop()
         }
-      },
-      JoinState: function (qzId, url, flag) {
-        const vm = this
-        vm.$http({
-          url: url,
-          method: 'jsonp',
-          params: {'circle_id': qzId},
-          jsonp: 'callback',
-          emulateJSON: true,
-          headers: {
-            'Content-Type': 'x-www-from-urlencoded'
-          }
-        }).then(function (res) {
-          if (flag === 'join') {
-            this.HdInfoData.is_joined = true
-          } else if (flag === 'quit') {
-            this.HdInfoData.is_joined = false
-          }
-        })
       }
-    },
-    created: function () {}
+    }
   }
 </script>
 <style scoped>  

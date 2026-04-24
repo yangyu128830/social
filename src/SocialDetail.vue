@@ -408,18 +408,23 @@
         isLogin: true
       }
     },
+    created: function () {
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      this.isLogin = isLogin
+      document.getElementById('pdLogin').value = isLogin ? 'true' : 'false'
+      this.postId = this.$route.params.postId || 1
+      this.circleId = this.$route.params.circleId || 1
+      this.cur = this.$route.params.onPage || 1
+    },
     methods: {
       ShowLoginPop: function () {
-        document.getElementById('login_pop').style.display = 'block'
-        document.getElementById('stone_mask').style.display = 'block'
+        this.$router.push({ name: 'login' })
       },
       detailLogin: function () {
-        if (document.getElementById('pdLogin').value === 'true') {
-
-        } else {
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (!isLogin) {
           this.ShowLoginPop()
         }
-        // window.location.href = 'http://www.iplaystone.com/static/web/login.html?history=' + encodeURIComponent(window.location.href)
       },
       isAdmin: function (temp, data) { // 删除 置顶 加精
         this.isPopInfo.isMaskShow = true
@@ -826,105 +831,8 @@
         return ar
       }
     },
-    created: function () {
-      this.postId = this.$route.params.postId
-      this.circleId = this.$route.params.circleId
-      this.cur = this.$route.params.onPage
-      window.addEventListener('scroll', this.handleScroll)
-      var vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/circle/info',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        this.HdInfoData = res.data.info
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/user/info',
-        method: 'jsonp',
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (res.data.code === 200) {
-          this.isLogin = true
-        } else {
-          this.isLogin = false
-        }
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/post/detail-of-circle-post',
-        method: 'jsonp',
-        params: {
-          'post_id': this.postId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (res.data.code === 200) {
-          res.data.info.public_tags_length = res.data.info.public_tags.length
-          this.DetailLandlord = res.data.info
-          // console.log(this.DetailLandlord)
-          this.DetailLandlord['onLandlord'] = false
-        } else if (res.data.code === 404) {
-          var url = 'http://stone.snail.com/error/404.html?from=circle&type=1&circleId=' + this.circleId
-          window.location.href = url
-        }
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/comment/list',
-        method: 'jsonp',
-        params: {
-          'post_id': this.postId,
-          'page': this.cur,
-          'only_owner': 0
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['UserNickName'] = ''
-          res.data.list[i]['isMoudleListInput'] = false
-          res.data.list[i]['more'] = true
-          if (res.data.list[i].reply_num > 0) {
-            res.data.list[i]['isReplay'] = false
-          } else {
-            res.data.list[i]['isReplay'] = true
-          }
-          if (res.data.list[i].replies !== undefined) {
-            if (res.data.list[i].replies.length > 0) {
-              res.data.list[i].replies = res.data.list[i].replies.splice(0, 5)
-            }
-          }
-        }
-        this.DetailList = res.data.list
-        this.all = res.data.totalPage
-        if (res.data.totalPage === 0) {
-          this.all = 1
-        }
-        if (this.cur > 1) {
-          this.isOne = false // 第二页 楼主不显示
-        } else {
-          this.isOne = true
-        }
-      })
-    },
     mounted: function () {
+      window.addEventListener('scroll', this.handleScroll)
       const s = document.createElement('script')
       s.type = 'text/javascript'
       s.src = '//static.snail.com/js/stone/v2/statistics_ty_v2.source.js'

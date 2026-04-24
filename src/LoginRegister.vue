@@ -126,6 +126,11 @@ export default {
       }
     }
   },
+  created () {
+    if (this.$route.name === 'register') {
+      this.isLogin = false
+    }
+  },
   methods: {
     switchTab (isLogin) {
       this.isLogin = isLogin
@@ -150,16 +155,28 @@ export default {
         alert('请输入账号和密码')
         return
       }
+      const userInfo = {
+        id: 1001,
+        username: this.loginForm.username,
+        nickname: this.loginForm.username,
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20gamer%20character&image_size=square',
+        email: this.loginForm.username.includes('@') ? this.loginForm.username : '',
+        isLogin: true,
+        loginTime: Date.now()
+      }
+      localStorage.setItem('userInfo', JSON.stringify(userInfo))
+      localStorage.setItem('isLogin', 'true')
+      document.getElementById('pdLogin').value = 'true'
       this.showSuccess = true
       this.successTitle = '登录成功'
-      this.successTip = '欢迎回来，即将跳转到首页...'
+      this.successTip = '欢迎回来，' + userInfo.nickname + '，即将跳转到首页...'
       this.successBtn = '去首页'
       setTimeout(() => {
         this.$router.push({ name: 'circle', params: { circleId: 1 } })
-      }, 2000)
+      }, 1500)
     },
     handleRegister () {
-      if (!this.registerForm.username || !this.registerForm.email || 
+      if (!this.registerForm.username || !this.registerForm.email ||
           !this.registerForm.phone || !this.registerForm.code ||
           !this.registerForm.password || !this.registerForm.confirmPassword) {
         alert('请填写完整信息')
@@ -173,10 +190,26 @@ export default {
         alert('请先阅读并同意用户协议')
         return
       }
+      const userInfo = {
+        id: 1002,
+        username: this.registerForm.username,
+        nickname: this.registerForm.username,
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20new%20user%20character&image_size=square',
+        email: this.registerForm.email,
+        phone: this.registerForm.phone,
+        isLogin: true,
+        loginTime: Date.now()
+      }
+      localStorage.setItem('userInfo', JSON.stringify(userInfo))
+      localStorage.setItem('isLogin', 'true')
+      document.getElementById('pdLogin').value = 'true'
       this.showSuccess = true
       this.successTitle = '注册成功'
-      this.successTip = '恭喜您注册成功，即将跳转到登录页面...'
-      this.successBtn = '去登录'
+      this.successTip = '恭喜您注册成功，即将跳转到首页...'
+      this.successBtn = '去首页'
+      setTimeout(() => {
+        this.$router.push({ name: 'circle', params: { circleId: 1 } })
+      }, 1500)
     },
     handleSuccess () {
       if (this.isLogin) {
