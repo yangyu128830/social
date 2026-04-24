@@ -3,10 +3,10 @@
     <div class="GameZone-Header bgWhite">
       <div class="SearchSection">
         <div class="SearchBox">
-          <input 
-            type="text" 
-            class="SearchInput" 
-            v-model="searchKeyword" 
+          <input
+            type="text"
+            class="SearchInput"
+            v-model="searchKeyword"
             placeholder="搜索游戏名称、类型..."
             @keyup.enter="handleSearch"
           />
@@ -18,17 +18,17 @@
         <div class="CategoryFilter">
           <span class="FilterLabel">游戏分类：</span>
           <div class="FilterOptions">
-            <button 
-              class="FilterBtn" 
+            <button
+              class="FilterBtn"
               :class="{ active: selectedCategory === 'all' }"
               @click="selectCategory('all')"
             >
               全部
             </button>
-            <button 
-              class="FilterBtn" 
+            <button
+              class="FilterBtn"
               :class="{ active: selectedCategory === category.id }"
-              v-for="category in categories" 
+              v-for="category in categories"
               :key="category.id"
               @click="selectCategory(category.id)"
             >
@@ -45,22 +45,22 @@
           <div class="SectionHeader">
             <h3 class="SectionTitle">热门游戏排行榜</h3>
             <div class="RankingTabs">
-              <button 
-                class="TabBtn" 
+              <button
+                class="TabBtn"
                 :class="{ active: rankingType === 'hot' }"
                 @click="switchRanking('hot')"
               >
                 热门榜
               </button>
-              <button 
-                class="TabBtn" 
+              <button
+                class="TabBtn"
                 :class="{ active: rankingType === 'new' }"
                 @click="switchRanking('new')"
               >
                 新游榜
               </button>
-              <button 
-                class="TabBtn" 
+              <button
+                class="TabBtn"
                 :class="{ active: rankingType === 'rating' }"
                 @click="switchRanking('rating')"
               >
@@ -68,11 +68,11 @@
               </button>
             </div>
           </div>
-          
+
           <div class="RankingList">
-            <div 
-              class="RankingItem" 
-              v-for="(game, index) in filteredGames" 
+            <div
+              class="RankingItem"
+              v-for="(game, index) in filteredGames"
               :key="game.id"
               @click="selectGame(game)"
               :class="{ selected: selectedGame && selectedGame.id === game.id }"
@@ -93,10 +93,10 @@
               <div class="GameStats">
                 <div class="GameRating">
                   <div class="Stars">
-                    <span 
-                      class="Star" 
+                    <span
+                      class="Star"
                       :class="{ filled: i <= Math.floor(game.rating) }"
-                      v-for="i in 5" 
+                      v-for="i in 5"
                       :key="i"
                     ></span>
                   </div>
@@ -127,29 +127,29 @@
 
           <div class="TopicFilters">
             <div class="FilterTags">
-              <button 
-                class="TopicFilterBtn" 
+              <button
+                class="TopicFilterBtn"
                 :class="{ active: selectedTopicTag === 'all' }"
                 @click="filterTopics('all')"
               >
                 全部话题
               </button>
-              <button 
-                class="TopicFilterBtn" 
+              <button
+                class="TopicFilterBtn"
                 :class="{ active: selectedTopicTag === 'hot' }"
                 @click="filterTopics('hot')"
               >
                 热门讨论
               </button>
-              <button 
-                class="TopicFilterBtn" 
+              <button
+                class="TopicFilterBtn"
                 :class="{ active: selectedTopicTag === 'strategy' }"
                 @click="filterTopics('strategy')"
               >
                 攻略分享
               </button>
-              <button 
-                class="TopicFilterBtn" 
+              <button
+                class="TopicFilterBtn"
                 :class="{ active: selectedTopicTag === 'question' }"
                 @click="filterTopics('question')"
               >
@@ -159,9 +159,9 @@
           </div>
 
           <div class="TopicList">
-            <div 
-              class="TopicItem" 
-              v-for="topic in filteredTopics" 
+            <div
+              class="TopicItem"
+              v-for="topic in filteredTopics"
               :key="topic.id"
               @click="viewTopic(topic)"
             >
@@ -222,9 +222,9 @@
             <h4 class="ModuleTitle">热门话题</h4>
           </div>
           <div class="HotTopicList">
-            <div 
-              class="HotTopicItem" 
-              v-for="(topic, index) in hotTopics" 
+            <div
+              class="HotTopicItem"
+              v-for="(topic, index) in hotTopics"
               :key="topic.id"
             >
               <span class="HotTopicRank" :class="'hot-rank-' + (index + 1)">{{ index + 1 }}</span>
@@ -273,19 +273,19 @@
           </div>
           <div class="FormItem">
             <label class="FormLabel">话题标题</label>
-            <input 
-              type="text" 
-              class="FormInput" 
-              v-model="newTopic.title" 
+            <input
+              type="text"
+              class="FormInput"
+              v-model="newTopic.title"
               placeholder="请输入话题标题（2-50字）"
               maxlength="50"
             />
           </div>
           <div class="FormItem">
             <label class="FormLabel">话题内容</label>
-            <textarea 
-              class="FormTextarea" 
-              v-model="newTopic.content" 
+            <textarea
+              class="FormTextarea"
+              v-model="newTopic.content"
               placeholder="分享你的游戏心得、攻略或问题..."
               rows="8"
             ></textarea>
@@ -600,20 +600,20 @@ export default {
   computed: {
     filteredGames () {
       let games = [...this.games]
-      
+
       if (this.selectedCategory !== 'all') {
         games = games.filter(g => g.category === this.selectedCategory)
       }
-      
+
       if (this.searchKeyword.trim()) {
         const keyword = this.searchKeyword.toLowerCase()
-        games = games.filter(g => 
+        games = games.filter(g =>
           g.name.toLowerCase().includes(keyword) ||
           g.categoryName.toLowerCase().includes(keyword) ||
           g.tags.some(t => t.toLowerCase().includes(keyword))
         )
       }
-      
+
       switch (this.rankingType) {
         case 'hot':
           games.sort((a, b) => b.hotScore - a.hotScore)
@@ -626,14 +626,14 @@ export default {
           games.sort((a, b) => b.rating - a.rating)
           break
       }
-      
+
       return games.slice(0, 10)
     },
     filteredTopics () {
       if (!this.selectedGame) return []
-      
+
       let topics = this.topics.filter(t => t.gameId === this.selectedGame.id)
-      
+
       if (this.selectedTopicTag !== 'all') {
         switch (this.selectedTopicTag) {
           case 'hot':
@@ -647,7 +647,7 @@ export default {
             break
         }
       }
-      
+
       return topics
     }
   },
@@ -695,14 +695,14 @@ export default {
         alert('请输入话题内容')
         return
       }
-      
+
       const tagNames = {
         normal: '讨论',
         strategy: '攻略',
         question: '求助',
         activity: '活动'
       }
-      
+
       const newTopic = {
         id: this.topics.length + 1,
         gameId: this.selectedGame.id,
@@ -718,7 +718,7 @@ export default {
         replyCount: 0,
         likeCount: 0
       }
-      
+
       this.topics.unshift(newTopic)
       this.hideCreateTopicModal()
       alert('话题发布成功！')
