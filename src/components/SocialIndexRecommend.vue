@@ -28,16 +28,44 @@ export default {
   name: 'SocialIndexRecommend',
   data () {
     return {
-      list: [],
+      list: [
+        {
+          id: 2,
+          name: '武侠世界',
+          description: '武侠迷的聚集地，分享武侠游戏心得',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=martial%20arts%20game%20logo%20icon&image_size=square',
+          isJoined: false
+        },
+        {
+          id: 3,
+          name: '策略游戏',
+          description: '策略游戏爱好者交流平台',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=strategy%20game%20logo%20icon&image_size=square',
+          isJoined: false
+        },
+        {
+          id: 4,
+          name: '二次元游戏',
+          description: '二次元游戏分享与讨论',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20game%20logo%20icon&image_size=square',
+          isJoined: true
+        },
+        {
+          id: 5,
+          name: '射击游戏',
+          description: 'FPS/TPS游戏爱好者社区',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=shooting%20game%20logo%20icon&image_size=square',
+          isJoined: false
+        }
+      ],
       onPage: 1,
-      allPage: 1,
+      allPage: 3,
       isJoined: false
     }
   },
   methods: {
     ShowLoginPop: function () {
-      document.getElementById('login_pop').style.display = 'block'
-      document.getElementById('stone_mask').style.display = 'block'
+      this.$router.push({ name: 'login' })
     },
     SwitchQz: function (qzId) {
       if (this.onPage < this.allPage) {
@@ -45,79 +73,21 @@ export default {
       } else {
         this.onPage = 1
       }
-      const vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/circle/recommend-circles',
-        method: 'jsonp',
-        params: {'page': this.onPage},
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['isJoined'] = false
-        }
-        this.list = res.data.list
-        this.allPage = res.data.totalPage
-      })
     },
-    // Join quanzi
     JoinQz: function (qzId, temp) {
       if (document.getElementById('pdLogin').value === 'true') {
-        let JoinUrl = '//moment.snail.com/api/v1/circle/join'
-        this.JoinState(qzId, JoinUrl, 'join', temp)
+        this.list[temp]['isJoined'] = true
       } else {
         this.ShowLoginPop()
       }
     },
     QuitQz: function (qzId, temp) {
       if (document.getElementById('pdLogin').value === 'true') {
-        let QuitUrl = '//moment.snail.com/api/v1/circle/leave'
-        this.JoinState(qzId, QuitUrl, 'quit', temp)
+        this.list[temp]['isJoined'] = false
       } else {
         this.ShowLoginPop()
       }
-    },
-    JoinState: function (qzId, url, flag, temp) {
-      const vm = this
-      vm.$http({
-        url: url,
-        method: 'jsonp',
-        params: {'circle_id': qzId},
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (flag === 'join') {
-          this.list[temp]['isJoined'] = true
-        } else if (flag === 'quit') {
-          this.list[temp]['isJoined'] = false
-        }
-      })
     }
-  },
-  created: function () {
-    const vm = this
-    vm.$http({
-      url: '//moment.snail.com/api/v1/circle/recommend-circles',
-      method: 'jsonp',
-      params: {'page': 1},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      for (var i in res.data.list) {
-        res.data.list[i]['isJoined'] = false
-      }
-      this.list = res.data.list
-      this.allPage = res.data.totalPage
-    })
   }
 }
 </script>

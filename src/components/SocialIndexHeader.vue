@@ -32,6 +32,20 @@
         joinText: '已加入'
       }
     },
+    created: function () {
+      if (!this.HdInfoData || !this.HdInfoData.id) {
+        this.$emit('update:HdInfoData', {
+          id: 1,
+          game_id: 1001,
+          name: '游戏社区',
+          description: '欢迎来到游戏社区，分享游戏心得，讨论游戏攻略',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20community%20logo%20icon&image_size=square',
+          is_joined: true,
+          is_admin: false,
+          shop_url: 'https://example.com/shop'
+        })
+      }
+    },
     watch: {
       HdInfoData: function (value) {}
     },

@@ -69,9 +69,21 @@
     },
     data () {
       return {
-        tags: [],
-        topics: [],
-        circleId: '',
+        tags: [
+          { id: 1, name: '新手' },
+          { id: 2, name: '攻略' },
+          { id: 3, name: '活动' },
+          { id: 4, name: '讨论' },
+          { id: 5, name: '反馈' }
+        ],
+        topics: [
+          { topic_id: 101, topic_name: '新手入门', isActive: false },
+          { topic_id: 102, topic_name: '游戏攻略', isActive: false },
+          { topic_id: 103, topic_name: '装备讨论', isActive: false },
+          { topic_id: 104, topic_name: '组队招募', isActive: false },
+          { topic_id: 105, topic_name: '问题反馈', isActive: false }
+        ],
+        circleId: 1,
         title: '',
         content: '',
         tag: '',
