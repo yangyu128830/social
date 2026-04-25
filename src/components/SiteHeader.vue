@@ -18,7 +18,7 @@
             <router-link :to="{ name: 'StrategyCenter' }" class="Nav-Link" :class="{ active: isActiveNav('StrategyCenter') }">攻略中心</router-link>
           </li>
           <li class="Nav-Item">
-            <a href="javascript:;" class="Nav-Link">社区活动</a>
+            <router-link :to="{ name: 'CommunityActivities' }" class="Nav-Link" :class="{ active: isActiveNav('CommunityActivities') }">社区活动</router-link>
           </li>
         </ul>
       </div>
