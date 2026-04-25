@@ -219,36 +219,17 @@
       <div class="Sidebar fr">
         <div class="SidebarModule bgWhite">
           <div class="ModuleHeader">
-            <h4 class="ModuleTitle">游戏攻略榜</h4>
+            <h4 class="ModuleTitle">热门话题</h4>
           </div>
           <div class="HotTopicList">
             <div
               class="HotTopicItem"
-              v-for="(topic, index) in sortedStrategyTopics"
+              v-for="(topic, index) in hotTopics"
               :key="topic.id"
-              @click="goToTopicDetail(topic)"
             >
               <span class="HotTopicRank" :class="'hot-rank-' + (index + 1)">{{ index + 1 }}</span>
               <span class="HotTopicTitle">{{ topic.title }}</span>
-              <span class="HotTopicHeat">{{ topic.heatDisplay }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="SidebarModule bgWhite">
-          <div class="ModuleHeader">
-            <h4 class="ModuleTitle">游戏预告榜</h4>
-          </div>
-          <div class="HotTopicList">
-            <div
-              class="HotTopicItem"
-              v-for="(topic, index) in sortedAnnouncementTopics"
-              :key="topic.id"
-              @click="goToTopicDetail(topic)"
-            >
-              <span class="HotTopicRank" :class="'hot-rank-' + (index + 1)">{{ index + 1 }}</span>
-              <span class="HotTopicTitle">{{ topic.title }}</span>
-              <span class="HotTopicHeat">{{ topic.heatDisplay }}</span>
+              <span class="HotTopicHeat">{{ topic.heat }}</span>
             </div>
           </div>
         </div>
@@ -258,12 +239,7 @@
             <h4 class="ModuleTitle">活跃用户</h4>
           </div>
           <div class="ActiveUserList">
-            <div 
-              class="ActiveUserItem" 
-              v-for="user in activeUsers" 
-              :key="user.id"
-              @click="goToUserProfile(user)"
-            >
+            <div class="ActiveUserItem" v-for="user in activeUsers" :key="user.id">
               <img class="UserAvatar" :src="user.avatar" :alt="user.nickname" />
               <div class="UserInfo">
                 <span class="UserName">{{ user.nickname }}</span>
@@ -603,183 +579,14 @@ export default {
           viewCount: 28960,
           replyCount: 789,
           likeCount: 1230
-        },
-        {
-          id: 10,
-          gameId: 3,
-          title: '黑神话悟空BOSS战全攻略，灵虚子打法详解',
-          excerpt: '黑神话悟空中的BOSS战颇具挑战性，本文将详细讲解灵虚子等BOSS的打法技巧，包括招式分析、闪避时机和输出窗口...',
-          images: [
-            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20boss%20fight%20strategy%20guide&image_size=square_hd'
-          ],
-          tagType: 'strategy',
-          tagName: '攻略',
-          authorName: '魂系老司机',
-          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20souls%20veteran%20gamer&image_size=square',
-          createdAt: '2024-01-16 12:00',
-          viewCount: 45680,
-          replyCount: 1230,
-          likeCount: 3560
-        },
-        {
-          id: 11,
-          gameId: 1,
-          title: '4.6版本更新内容详解，新角色新地图全面解析',
-          excerpt: '原神4.6版本即将上线，本次更新将带来全新角色、新地图区域以及多项玩法优化。本文将为大家详细解读版本更新内容...',
-          images: [
-            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20update%20announcement%20version%204.6&image_size=square_hd'
-          ],
-          tagType: 'activity',
-          tagName: '活动',
-          authorName: '原神官方',
-          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20official%20game%20account&image_size=square',
-          createdAt: '2024-01-15 10:00',
-          viewCount: 89680,
-          replyCount: 2560,
-          likeCount: 8900
-        },
-        {
-          id: 12,
-          gameId: 2,
-          title: 'S37赛季更新预告，新英雄技能曝光',
-          excerpt: '王者荣耀S37赛季即将开启，全新英雄即将上线，技能机制曝光！同时还有多款新皮肤和赛季奖励等你来拿...',
-          images: [
-            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20new%20hero%20season%20update&image_size=square_hd'
-          ],
-          tagType: 'activity',
-          tagName: '活动',
-          authorName: '王者荣耀官方',
-          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20honor%20of%20kings%20official&image_size=square',
-          createdAt: '2024-01-14 14:30',
-          viewCount: 68960,
-          replyCount: 3450,
-          likeCount: 7800
-        },
-        {
-          id: 13,
-          gameId: 3,
-          title: '黑神话悟空DLC预告，新章节即将上线',
-          excerpt: '黑神话悟空首个DLC预告发布！全新章节、新BOSS、新武器系统即将上线，更多精彩内容敬请期待...',
-          images: [
-            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20dlc%20announcement%20new%20chapter&image_size=square_hd'
-          ],
-          tagType: 'activity',
-          tagName: '活动',
-          authorName: '游戏科学官方',
-          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20game%20science%20studio%20official&image_size=square',
-          createdAt: '2024-01-13 16:00',
-          viewCount: 125680,
-          replyCount: 5680,
-          likeCount: 15600
-        },
-        {
-          id: 14,
-          gameId: 1,
-          title: '春节活动预告，限定角色即将返场',
-          excerpt: '春节活动即将开启！多位限定角色即将返场，还有新年专属皮肤和海量福利等你来拿。活动时间、参与方式全解析...',
-          images: [
-            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20spring%20festival%20event%20celebration&image_size=square_hd'
-          ],
-          tagType: 'activity',
-          tagName: '活动',
-          authorName: '原神运营团队',
-          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20genshin%20impact%20operation%20team&image_size=square',
-          createdAt: '2024-01-12 09:00',
-          viewCount: 95680,
-          replyCount: 4560,
-          likeCount: 12500
-        },
-        {
-          id: 15,
-          gameId: 4,
-          title: '和平精英新版本机制变动，武器平衡性调整',
-          excerpt: '和平精英新版本即将上线，多项机制变动来袭！武器平衡性大调整，多款枪械属性改动，新载具、新道具全面解析...',
-          images: [
-            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20weapon%20balance%20patch%20notes&image_size=square_hd'
-          ],
-          tagType: 'activity',
-          tagName: '活动',
-          authorName: '和平精英官方',
-          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20pubg%20mobile%20official%20account&image_size=square',
-          createdAt: '2024-01-11 11:30',
-          viewCount: 78960,
-          replyCount: 3890,
-          likeCount: 9800
         }
       ],
-      strategyTopics: [
-        {
-          id: 1,
-          gameId: 1,
-          title: '4.6版本新角色那维莱特攻略分享，配队思路详解',
-          heat: 98500,
-          heatDisplay: '9.8万'
-        },
-        {
-          id: 3,
-          gameId: 1,
-          title: '4.6版本深渊12层满星配队分享，零氪也能过',
-          heat: 89600,
-          heatDisplay: '8.9万'
-        },
-        {
-          id: 8,
-          gameId: 4,
-          title: '新赛季灵敏度设置分享，附压枪教学',
-          heat: 76500,
-          heatDisplay: '7.6万'
-        },
-        {
-          id: 4,
-          gameId: 2,
-          title: 'S37赛季最强射手排行，马可波罗登顶',
-          heat: 65400,
-          heatDisplay: '6.5万'
-        },
-        {
-          id: 10,
-          gameId: 3,
-          title: '黑神话悟空BOSS战全攻略，灵虚子打法详解',
-          heat: 58900,
-          heatDisplay: '5.8万'
-        }
-      ],
-      announcementTopics: [
-        {
-          id: 11,
-          gameId: 1,
-          title: '4.6版本更新内容详解，新角色新地图全面解析',
-          heat: 125000,
-          heatDisplay: '12.5万'
-        },
-        {
-          id: 12,
-          gameId: 2,
-          title: 'S37赛季更新预告，新英雄技能曝光',
-          heat: 102000,
-          heatDisplay: '10.2万'
-        },
-        {
-          id: 13,
-          gameId: 3,
-          title: '黑神话悟空DLC预告，新章节即将上线',
-          heat: 89000,
-          heatDisplay: '8.9万'
-        },
-        {
-          id: 14,
-          gameId: 1,
-          title: '春节活动预告，限定角色即将返场',
-          heat: 75000,
-          heatDisplay: '7.5万'
-        },
-        {
-          id: 15,
-          gameId: 4,
-          title: '和平精英新版本机制变动，武器平衡性调整',
-          heat: 62000,
-          heatDisplay: '6.2万'
-        }
+      hotTopics: [
+        { id: 1, title: '4.6版本更新内容详解', heat: '12.5万' },
+        { id: 2, title: '新英雄技能曝光', heat: '10.2万' },
+        { id: 3, title: '黑神话销量破纪录', heat: '8.9万' },
+        { id: 4, title: '春节活动预告', heat: '7.5万' },
+        { id: 5, title: '最强武器排行更新', heat: '6.2万' }
       ],
       activeUsers: [
         { id: 1, nickname: '原神老玩家', avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20veteran%20player%20character&image_size=square', postCount: 568, rankLevel: '大神' },
@@ -842,12 +649,6 @@ export default {
       }
 
       return topics
-    },
-    sortedStrategyTopics () {
-      return [...this.strategyTopics].sort((a, b) => b.heat - a.heat).slice(0, 5)
-    },
-    sortedAnnouncementTopics () {
-      return [...this.announcementTopics].sort((a, b) => b.heat - a.heat).slice(0, 5)
     }
   },
   methods: {
@@ -864,17 +665,11 @@ export default {
       this.selectedGame = game
       this.selectedTopicTag = 'all'
     },
-    enterGameZone (game) {
-      this.$router.push({ name: 'GameDetail', params: { gameId: game.id } })
-    },
     filterTopics (tag) {
       this.selectedTopicTag = tag
     },
     viewTopic (topic) {
       console.log('查看话题:', topic.title)
-    },
-    goToTopicDetail (topic) {
-      this.$router.push({ name: 'GameTopicDetail', params: { gameId: topic.gameId, topicId: topic.id }, query: { from: 'GameZone' } })
     },
     showCreateTopicModal () {
       if (!this.selectedGame) {
@@ -890,6 +685,9 @@ export default {
         title: '',
         content: ''
       }
+    },
+    enterGameZone (game) {
+      this.$router.push({ name: 'GameZoneDetail', params: { gameId: game.id } })
     },
     submitTopic () {
       if (!this.newTopic.title.trim()) {
@@ -927,9 +725,6 @@ export default {
       this.topics.unshift(newTopic)
       this.hideCreateTopicModal()
       alert('话题发布成功！')
-    },
-    goToUserProfile (user) {
-      this.$router.push({ name: 'UserProfile', params: { userId: user.id } })
     }
   },
   mounted () {

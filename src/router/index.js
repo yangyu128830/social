@@ -6,12 +6,7 @@ import SocialDetail from '@/SocialDetail'
 import SocialPost from '@/SocialPost'
 import LoginRegister from '@/LoginRegister'
 import GameZone from '@/GameZone'
-import GameDetail from '@/GameDetail'
-import GameTopicDetail from '@/GameTopicDetail'
-import UserProfile from '@/UserProfile'
-import StrategyCenter from '@/StrategyCenter'
-import StrategyTopicDetail from '@/StrategyTopicDetail'
-import CommunityActivities from '@/CommunityActivities'
+import GameZoneDetail from '@/GameZoneDetail'
 
 Vue.use(Router)
 
@@ -93,56 +88,11 @@ export default new Router({
       }
     },
     {
-      path: '/game/:gameId',
-      name: 'GameDetail',
-      component: GameDetail,
+      path: '/game-zone/:gameId',
+      name: 'GameZoneDetail',
+      component: GameZoneDetail,
       meta: {
         title: '游戏详情',
-        keepAlive: false
-      }
-    },
-    {
-      path: '/game/:gameId/topic/:topicId',
-      name: 'GameTopicDetail',
-      component: GameTopicDetail,
-      meta: {
-        title: '话题详情',
-        keepAlive: false
-      }
-    },
-    {
-      path: '/user/:userId',
-      name: 'UserProfile',
-      component: UserProfile,
-      meta: {
-        title: '用户主页',
-        keepAlive: false
-      }
-    },
-    {
-      path: '/strategy-center',
-      name: 'StrategyCenter',
-      component: StrategyCenter,
-      meta: {
-        title: '攻略中心',
-        keepAlive: false
-      }
-    },
-    {
-      path: '/strategy-center/topic/:topicId',
-      name: 'StrategyTopicDetail',
-      component: StrategyTopicDetail,
-      meta: {
-        title: '攻略话题详情',
-        keepAlive: false
-      }
-    },
-    {
-      path: '/community-activities',
-      name: 'CommunityActivities',
-      component: CommunityActivities,
-      meta: {
-        title: '社区活动中心',
         keepAlive: false
       }
     }
