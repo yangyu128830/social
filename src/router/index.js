@@ -9,6 +9,7 @@ import GameZone from '@/GameZone'
 import GameDetail from '@/GameDetail'
 import GameTopicDetail from '@/GameTopicDetail'
 import UserProfile from '@/UserProfile'
+import StrategyCenter from '@/StrategyCenter'
 
 Vue.use(Router)
 
@@ -113,6 +114,15 @@ export default new Router({
       component: UserProfile,
       meta: {
         title: '用户主页',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/strategy-center',
+      name: 'StrategyCenter',
+      component: StrategyCenter,
+      meta: {
+        title: '攻略中心',
         keepAlive: false
       }
     }
