@@ -3,19 +3,27 @@
     <div class="StrategyCenter-Header bgWhite">
       <div class="SearchSection">
         <div class="SearchBox">
+          <button class="BackBtn" v-if="isSearchActive" @click="clearSearch">
+            <span class="BackIcon"></span>
+            返回
+          </button>
           <input
             type="text"
             class="SearchInput"
+            :class="{ withBackBtn: isSearchActive }"
             v-model="searchKeyword"
             placeholder="搜索攻略、游戏名称、玩法技巧..."
             @keyup.enter="handleSearch"
           />
+          <button class="ClearInputBtn" v-if="searchKeyword.trim() && !isSearchActive" @click="searchKeyword = ''">
+            <span class="ClearIcon"></span>
+          </button>
           <button class="SearchBtn" @click="handleSearch">
             <span class="SearchIcon"></span>
             搜索
           </button>
         </div>
-        <div class="SearchSuggestions" v-if="showSuggestions && searchKeyword.trim()">
+        <div class="SearchSuggestions" v-if="showSuggestions && searchKeyword.trim() && !isSearchActive">
           <div class="SuggestionItem" v-for="(item, index) in searchSuggestions" :key="index" @click="selectSuggestion(item)">
             <span class="SuggestionIcon"></span>
             <span class="SuggestionText">{{ item }}</span>
@@ -25,7 +33,7 @@
     </div>
 
     <div class="StrategyCenter-Main clearfix">
-      <div class="MainContent fl">
+      <div class="MainContent fl" v-if="!isSearchActive">
         <div class="HotDiscussionSection bgWhite">
           <div class="SectionHeader">
             <h3 class="SectionTitle">
@@ -261,7 +269,56 @@
         </div>
       </div>
 
-      <div class="Sidebar fr">
+      <div class="SearchResultContent fl" v-else>
+        <div class="SearchResultSection bgWhite">
+          <div class="SectionHeader">
+            <h3 class="SectionTitle">
+              <span class="SearchResultIcon"></span>
+              搜索结果
+            </h3>
+            <div class="SearchResultInfo">
+              找到 <span class="ResultCount">{{ searchResults.length }}</span> 条相关结果
+            </div>
+          </div>
+
+          <div class="SearchResultList" v-if="searchResults.length > 0">
+            <div
+              class="SearchResultItem"
+              v-for="(item, index) in searchResults"
+              :key="index"
+              @click="viewSearchResult(item)"
+            >
+              <div class="ResultTypeTag" :class="item.type">
+                {{ item.typeName }}
+              </div>
+              <div class="ResultContent">
+                <h4 class="ResultTitle">
+                  <span class="ResultGameName" v-if="item.gameName">[{{ item.gameName }}]</span>
+                  {{ item.title || item.name }}
+                </h4>
+                <p class="ResultExcerpt" v-if="item.excerpt">{{ item.excerpt }}</p>
+                <div class="ResultMeta">
+                  <span class="ResultAuthor" v-if="item.author">by {{ item.author }}</span>
+                  <span class="ResultHeat">{{ item.heatDisplay }}</span>
+                  <span class="ResultReplies" v-if="item.replyCount > 0">
+                    <span class="StatIcon ReplyIcon"></span>
+                    {{ item.replyCount }} 回复
+                  </span>
+                </div>
+              </div>
+              <div class="ResultArrow"></div>
+            </div>
+          </div>
+
+          <div class="SearchEmpty" v-else>
+            <div class="EmptyIcon"></div>
+            <p class="EmptyText">没有找到与 "<span class="HighlightText">{{ searchKeyword }}</span>" 相关的内容</p>
+            <p class="EmptyHint">请尝试其他关键词，或者点击返回按钮继续浏览</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="Sidebar fr" v-if="!isSearchActive">
         <div class="SidebarModule bgWhite">
           <div class="ModuleHeader">
             <h4 class="ModuleTitle">热门攻略榜</h4>
@@ -334,6 +391,8 @@ export default {
     return {
       searchKeyword: '',
       showSuggestions: false,
+      isSearchActive: false,
+      searchResults: [],
       hotTab: 'day',
       selectedGameCategory: 'all',
       gameCategories: [
@@ -636,8 +695,109 @@ export default {
       return num.toString()
     },
     handleSearch () {
-      console.log('搜索:', this.searchKeyword)
+      const keyword = this.searchKeyword.trim()
       this.showSuggestions = false
+
+      if (!keyword) {
+        this.isSearchActive = false
+        this.searchResults = []
+        return
+      }
+
+      this.isSearchActive = true
+      this.searchResults = []
+      const lowerKeyword = keyword.toLowerCase()
+
+      this.hotDiscussions.forEach(item => {
+        if (
+          item.title.toLowerCase().includes(lowerKeyword) ||
+          item.gameName.toLowerCase().includes(lowerKeyword) ||
+          item.author.toLowerCase().includes(lowerKeyword)
+        ) {
+          this.searchResults.push({
+            ...item,
+            type: 'discussion',
+            typeName: '讨论话题',
+            heatDisplay: item.heatDisplay || '',
+            replyCount: item.replyCount
+          })
+        }
+      })
+
+      this.games.forEach(game => {
+        if (
+          game.name.toLowerCase().includes(lowerKeyword) ||
+          game.categoryName.toLowerCase().includes(lowerKeyword) ||
+          game.tags.some(t => t.toLowerCase().includes(lowerKeyword))
+        ) {
+          this.searchResults.push({
+            ...game,
+            type: 'game',
+            typeName: '游戏攻略',
+            heatDisplay: game.guideCount + ' 篇攻略',
+            replyCount: 0
+          })
+        }
+      })
+
+      this.newbieGuides.forEach(guide => {
+        if (
+          guide.title.toLowerCase().includes(lowerKeyword) ||
+          guide.excerpt.toLowerCase().includes(lowerKeyword) ||
+          guide.gameName.toLowerCase().includes(lowerKeyword) ||
+          guide.author.toLowerCase().includes(lowerKeyword)
+        ) {
+          this.searchResults.push({
+            ...guide,
+            type: 'guide',
+            typeName: '新手攻略',
+            heatDisplay: this.formatNumber(guide.viewCount) + ' 阅读',
+            replyCount: 0
+          })
+        }
+      })
+
+      this.veteranGuides.forEach(guide => {
+        if (
+          guide.title.toLowerCase().includes(lowerKeyword) ||
+          guide.excerpt.toLowerCase().includes(lowerKeyword) ||
+          guide.gameName.toLowerCase().includes(lowerKeyword) ||
+          guide.author.toLowerCase().includes(lowerKeyword)
+        ) {
+          this.searchResults.push({
+            ...guide,
+            type: 'veteranGuide',
+            typeName: '进阶攻略',
+            heatDisplay: this.formatNumber(guide.viewCount) + ' 阅读',
+            replyCount: 0
+          })
+        }
+      })
+
+      this.hotGuides.forEach(guide => {
+        if (
+          guide.title.toLowerCase().includes(lowerKeyword) ||
+          guide.gameName.toLowerCase().includes(lowerKeyword)
+        ) {
+          const exists = this.searchResults.some(r =>
+            (r.type === 'guide' || r.type === 'veteranGuide') && r.title === guide.title
+          )
+          if (!exists) {
+            this.searchResults.push({
+              ...guide,
+              type: 'hotGuide',
+              typeName: '热门攻略',
+              heatDisplay: guide.heatDisplay || '',
+              replyCount: 0
+            })
+          }
+        }
+      })
+    },
+    clearSearch () {
+      this.searchKeyword = ''
+      this.isSearchActive = false
+      this.searchResults = []
     },
     selectSuggestion (item) {
       this.searchKeyword = item
@@ -671,6 +831,16 @@ export default {
     filterByTag (tagName) {
       console.log('按标签筛选:', tagName)
       this.searchKeyword = tagName
+      this.handleSearch()
+    },
+    viewSearchResult (item) {
+      if (item.type === 'discussion') {
+        this.$router.push({ name: 'StrategyTopicDetail', params: { topicId: item.id } })
+      } else if (item.type === 'game') {
+        this.$router.push({ name: 'GameDetail', params: { gameId: item.id } })
+      } else if (item.type === 'guide' || item.type === 'veteranGuide' || item.type === 'hotGuide') {
+        this.$router.push({ name: 'StrategyTopicDetail', params: { topicId: item.id } })
+      }
     }
   }
 }
@@ -1587,5 +1757,250 @@ export default {
 .bgWhite {
   border: 1px solid #e6e7eb;
   background: #fff;
+}
+
+.BackBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  height: 48px;
+  background: #f5f6f8;
+  border: 1px solid #e6e7eb;
+  border-radius: 24px 0 0 24px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.BackBtn:hover {
+  background: #00aaff;
+  border-color: #00aaff;
+  color: #fff;
+}
+
+.BackIcon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='15 18 9 12 15 6'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+}
+
+.BackBtn:hover .BackIcon {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpolyline points='15 18 9 12 15 6'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+}
+
+.ClearInputBtn {
+  position: absolute;
+  right: 110px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.ClearIcon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E") no-repeat center;
+}
+
+.ClearInputBtn:hover .ClearIcon {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff4c4c' stroke-width='2'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E") no-repeat center;
+}
+
+.SearchInput.withBackBtn {
+  border-radius: 0 24px 24px 0;
+  border-left: none;
+}
+
+.SearchBox {
+  position: relative;
+}
+
+.SearchResultContent {
+  width: 1002px;
+  float: none;
+}
+
+.SearchResultSection {
+  border-radius: 8px;
+}
+
+.SearchResultSection .SectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #eef0f1;
+}
+
+.SearchResultIcon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2300aaff' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat center;
+}
+
+.SearchResultInfo {
+  font-size: 14px;
+  color: #999;
+}
+
+.ResultCount {
+  color: #00aaff;
+  font-weight: 600;
+}
+
+.SearchResultList {
+  padding: 10px 0;
+}
+
+.SearchResultItem {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 24px;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f6f8;
+  transition: background 0.3s;
+  gap: 16px;
+}
+
+.SearchResultItem:hover {
+  background: #fafbfc;
+}
+
+.ResultTypeTag {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+
+.ResultTypeTag.discussion {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.ResultTypeTag.game {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.ResultTypeTag.guide,
+.ResultTypeTag.veteranGuide,
+.ResultTypeTag.hotGuide {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.ResultContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.ResultTitle {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  color: #404040;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ResultGameName {
+  color: #00aaff;
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.SearchResultItem:hover .ResultTitle {
+  color: #00aaff;
+}
+
+.ResultExcerpt {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ResultMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: #999;
+}
+
+.ResultAuthor {
+  color: #666;
+}
+
+.ResultHeat {
+  color: #ff4c4c;
+  font-weight: 500;
+}
+
+.ResultReplies {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ResultArrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='9 18 15 12 9 6'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+}
+
+.SearchResultItem:hover .ResultArrow {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2300aaff' stroke-width='2'%3E%3Cpolyline points='9 18 15 12 9 6'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+}
+
+.SearchEmpty {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.EmptyIcon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 24 24' fill='none' stroke='%23ddd' stroke-width='1'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat center;
+  opacity: 0.5;
+}
+
+.EmptyText {
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 8px 0;
+}
+
+.HighlightText {
+  color: #00aaff;
+  font-weight: 600;
+}
+
+.EmptyHint {
+  font-size: 13px;
+  color: #999;
+  margin: 0;
 }
 </style>
