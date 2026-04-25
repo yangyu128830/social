@@ -1,5 +1,49 @@
 <template>
   <div id="CommunityActivities" class="CommunityActivities">
+    <div class="ActivityBannerCarousel">
+      <div class="CarouselWrapper" ref="carouselWrapper">
+        <div
+          class="CarouselSlide"
+          v-for="(banner, index) in carouselBanners"
+          :key="index"
+          :style="{ transform: `translateX(${(index - currentSlide) * 100}%)` }"
+        >
+          <div class="BannerOverlay">
+            <div class="BannerContent">
+              <h2 class="BannerTitle">{{ banner.title }}</h2>
+              <p class="BannerSubtitle">{{ banner.subtitle }}</p>
+              <div class="BannerTags">
+                <span class="BannerTag" v-for="(tag, tIndex) in banner.tags" :key="tIndex">{{ tag }}</span>
+              </div>
+              <button class="BannerActionBtn" @click="onBannerClick(banner)">
+                {{ banner.actionText }}
+              </button>
+            </div>
+            <img class="BannerImage" :src="banner.image" :alt="banner.title" />
+          </div>
+        </div>
+      </div>
+
+      <div class="CarouselControls">
+        <button class="CarouselArrow PrevArrow" @click="prevSlide">
+          <span class="ArrowIcon"></span>
+        </button>
+        <button class="CarouselArrow NextArrow" @click="nextSlide">
+          <span class="ArrowIcon"></span>
+        </button>
+      </div>
+
+      <div class="CarouselIndicators">
+        <button
+          class="IndicatorDot"
+          :class="{ active: index === currentSlide }"
+          v-for="(banner, index) in carouselBanners"
+          :key="index"
+          @click="goToSlide(index)"
+        ></button>
+      </div>
+    </div>
+
     <div class="Activities-Header bgWhite">
       <div class="HeaderContent">
         <h1 class="PageTitle">社区活动中心</h1>
@@ -802,6 +846,40 @@ export default {
         remarks: '',
         agreed: false
       },
+      currentSlide: 0,
+      carouselInterval: null,
+      carouselBanners: [
+        {
+          id: 1,
+          title: '王者荣耀S37赛季排位赛',
+          subtitle: '新赛季冲分大赛！参与即有机会获得现金红包和稀有皮肤！',
+          tags: ['进行中', '王者荣耀', '现金奖励'],
+          actionText: '立即报名',
+          image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20honor%20of%20kings%20epic%20battle%20scene%20banner%20blue%20orange%20heroes&image_size=landscape_16_9',
+          linkTo: 'tournament',
+          tournamentId: 2
+        },
+        {
+          id: 2,
+          title: '和平精英新春杯',
+          subtitle: '四排模式，谁将成为最终的吃鸡王者？丰厚现金奖励等你来拿！',
+          tags: ['即将开始', '和平精英', '四排组队'],
+          actionText: '抢先报名',
+          image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20pubg%20mobile%20battle%20royale%20military%20themed%20banner%20green%20black&image_size=landscape_16_9',
+          linkTo: 'tournament',
+          tournamentId: 3
+        },
+        {
+          id: 3,
+          title: '原神4.6版本深渊挑战赛',
+          subtitle: '展示你的配队实力和操作技巧！赢取限定皮肤和丰厚奖励！',
+          tags: ['进行中', '原神', '深渊挑战'],
+          actionText: '查看详情',
+          image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20genshin%20impact%20fantasy%20medieval%20magic%20banner%20purple%20gold&image_size=landscape_16_9',
+          linkTo: 'tournament',
+          tournamentId: 1
+        }
+      ],
       tournaments: [
         {
           id: 1,
@@ -1392,28 +1470,260 @@ export default {
       this.hideCancelConfirm()
       this.hideMyActivityModal()
       alert('已成功取消报名！')
+    },
+    prevSlide () {
+      if (this.currentSlide === 0) {
+        this.currentSlide = this.carouselBanners.length - 1
+      } else {
+        this.currentSlide--
+      }
+    },
+    nextSlide () {
+      if (this.currentSlide === this.carouselBanners.length - 1) {
+        this.currentSlide = 0
+      } else {
+        this.currentSlide++
+      }
+    },
+    goToSlide (index) {
+      this.currentSlide = index
+    },
+    startAutoPlay () {
+      if (this.carouselInterval) {
+        clearInterval(this.carouselInterval)
+      }
+      this.carouselInterval = setInterval(() => {
+        this.nextSlide()
+      }, 4000)
+    },
+    stopAutoPlay () {
+      if (this.carouselInterval) {
+        clearInterval(this.carouselInterval)
+        this.carouselInterval = null
+      }
+    },
+    onBannerClick (banner) {
+      if (banner.linkTo === 'tournament' && banner.tournamentId) {
+        const tournament = this.tournaments.find(t => t.id === banner.tournamentId)
+        if (tournament) {
+          this.viewTournamentDetail(tournament)
+        }
+      }
     }
   },
   mounted () {
     this.hotActivities = [...this.tournaments]
       .sort((a, b) => b.registeredPlayers - a.registeredPlayers)
       .slice(0, 5)
+    this.startAutoPlay()
+  },
+  beforeDestroy () {
+    this.stopAutoPlay()
   }
 }
 </script>
 
 <style scoped>
 .CommunityActivities {
-  width: 1002px;
+  width: 100%;
   margin: 0 auto;
+}
+
+.ActivityBannerCarousel {
+  width: 100%;
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+.CarouselWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.CarouselSlide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.BannerOverlay {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.BannerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.BannerContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 170, 255, 0.9) 0%, rgba(118, 75, 162, 0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 60px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.BannerTitle {
+  margin: 0 0 16px 0;
+  font-size: 36px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.BannerSubtitle {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  opacity: 0.95;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.BannerTags {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.BannerTag {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 14px;
+  backdrop-filter: blur(4px);
+}
+
+.BannerActionBtn {
+  display: inline-block;
+  width: fit-content;
+  padding: 14px 36px;
+  background: #fff;
+  color: #00aaff;
+  border: none;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.BannerActionBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background: #f0f9ff;
+}
+
+.CarouselControls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.CarouselArrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  pointer-events: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.CarouselArrow:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+.ArrowIcon {
+  width: 12px;
+  height: 12px;
+  border: solid #00aaff;
+  border-width: 0 2px 2px 0;
+}
+
+.PrevArrow .ArrowIcon {
+  transform: rotate(135deg) translate(1px, -1px);
+}
+
+.NextArrow .ArrowIcon {
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.CarouselIndicators {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.IndicatorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.IndicatorDot.active {
+  background: #fff;
+  width: 30px;
+  border-radius: 5px;
+}
+
+.IndicatorDot:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .Activities-Header {
   padding: 30px 20px;
   margin-bottom: 16px;
+  margin-top: 16px;
   border-radius: 4px;
   text-align: center;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.Activities-Main {
+  width: 1002px;
+  margin: 0 auto;
 }
 
 .HeaderContent {
