@@ -227,14 +227,164 @@
     },
     data () {
       return {
-        circleId: '',
-        postId: '',
-        HdInfoData: {},
-        DetailLandlord: [],
-        DetailList: [],
+        circleId: 1,
+        postId: 1,
+        HdInfoData: {
+          id: 1,
+          game_id: 1001,
+          name: '游戏社区',
+          description: '欢迎来到游戏社区，分享游戏心得，讨论游戏攻略',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20community%20logo%20icon&image_size=square',
+          is_joined: true,
+          is_admin: false,
+          shop_url: 'https://example.com/shop'
+        },
+        DetailLandlord: {
+          id: 1,
+          title: '分享一下我的通关攻略（含视频）',
+          is_official: 0,
+          is_top: 0,
+          public_tags: [
+            { name: '攻略', text: '攻略', mark: '' },
+            { name: '精华', text: '精华', mark: '' }
+          ],
+          public_tags_length: 2,
+          onLandlord: false,
+          user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20gamer%20character&image_size=square',
+          user_nickname: '攻略达人',
+          is_post_by_admin: false,
+          is_admin: false,
+          content: '<p>经过一周的努力，终于通关了！在这里分享一下我的心得和攻略视频，希望对大家有帮助。</p><p><br></p><p>首先说一下装备选择，我推荐前期用基础套装过渡，中期可以换成防御型套装，后期换成伤害型套装。</p><p><br></p><p>然后是技能搭配，主技能建议带：</p><ul><li>火焰弹</li><li>冰冻术</li><li>护盾</li></ul><p><br></p><p>祝大家游戏愉快！有问题可以在评论区问我~</p>',
+          lick_count: 128,
+          is_voted: false,
+          created_at: '2024-01-14 09:15:00',
+          is_self: false,
+          delete_private: false,
+          is_faq: false,
+          is_faq_setup: false,
+          auth_level: 0
+        },
+        DetailList: [
+          {
+            id: 101,
+            position: 1,
+            user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20avatar%20cartoon%20character&image_size=square',
+            user_nickname: '新手玩家',
+            user_id: 1001,
+            is_post_by_admin: false,
+            is_self: false,
+            is_display: true,
+            is_owner: false,
+            delete_private: false,
+            content: '感谢分享！对我这个新手太有帮助了，请问中期套装在哪里获取呢？',
+            created_at: '2024-01-14 10:00:00',
+            like_num: 15,
+            is_voted: false,
+            reply_num: 2,
+            isReplay: false,
+            isMoudleListInput: false,
+            UserNickName: '',
+            listId: '',
+            userId: '',
+            more: true,
+            current: 1,
+            allpage: 1,
+            replies: [
+              {
+                id: 201,
+                user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20gamer%20character&image_size=square',
+                user_nickname: '攻略达人',
+                user_id: 2001,
+                to_user_id: 1001,
+                comment_user_id: 2001,
+                to_user_nickname: '新手玩家',
+                content: '中期套装在第三章的秘密商人那里可以买到，或者打精英怪也有几率掉落。',
+                created_at: '2024-01-14 10:30:00',
+                comment_id: 101
+              },
+              {
+                id: 202,
+                user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20happy%20player&image_size=square',
+                user_nickname: '路人甲',
+                user_id: 2002,
+                to_user_id: 2001,
+                comment_user_id: 2002,
+                to_user_nickname: '攻略达人',
+                content: '感谢大佬回答！我也卡在那里了',
+                created_at: '2024-01-14 11:00:00',
+                comment_id: 101
+              }
+            ]
+          },
+          {
+            id: 102,
+            position: 2,
+            user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20pro%20gamer&image_size=square',
+            user_nickname: '老玩家',
+            user_id: 1002,
+            is_post_by_admin: false,
+            is_self: false,
+            is_display: true,
+            is_owner: false,
+            delete_private: false,
+            content: '写得不错！不过我补充一点，后期技能可以把护盾换成闪电链，清怪效率更高。',
+            created_at: '2024-01-14 12:00:00',
+            like_num: 8,
+            is_voted: false,
+            reply_num: 0,
+            isReplay: true,
+            isMoudleListInput: false,
+            UserNickName: '',
+            listId: '',
+            userId: '',
+            more: true,
+            current: 1,
+            allpage: 1,
+            replies: []
+          },
+          {
+            id: 103,
+            position: 3,
+            user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20female%20gamer&image_size=square',
+            user_nickname: '游戏小白',
+            user_id: 1003,
+            is_post_by_admin: false,
+            is_self: false,
+            is_display: true,
+            is_owner: false,
+            delete_private: false,
+            content: '请问视频在哪里看呀？想跟着视频学习一下',
+            created_at: '2024-01-14 14:00:00',
+            like_num: 3,
+            is_voted: false,
+            reply_num: 1,
+            isReplay: false,
+            isMoudleListInput: false,
+            UserNickName: '',
+            listId: '',
+            userId: '',
+            more: true,
+            current: 1,
+            allpage: 1,
+            replies: [
+              {
+                id: 203,
+                user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20gamer%20character&image_size=square',
+                user_nickname: '攻略达人',
+                user_id: 2001,
+                to_user_id: 1003,
+                comment_user_id: 2001,
+                to_user_nickname: '游戏小白',
+                content: '视频在B站搜索"XXX游戏攻略"就能找到，或者我稍后整理一下发链接在这里',
+                created_at: '2024-01-14 14:30:00',
+                comment_id: 103
+              }
+            ]
+          }
+        ],
         isSiH: false,
-        cur: '',
-        all: 1,
+        cur: 1,
+        all: 3,
         Pagesize: 10,
         isJump: true,
         listId: '',
@@ -255,21 +405,26 @@
           isMaskShow: false,
           commentId: ''
         },
-        isLogin: false
+        isLogin: true
       }
+    },
+    created: function () {
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      this.isLogin = isLogin
+      document.getElementById('pdLogin').value = isLogin ? 'true' : 'false'
+      this.postId = this.$route.params.postId || 1
+      this.circleId = this.$route.params.circleId || 1
+      this.cur = this.$route.params.onPage || 1
     },
     methods: {
       ShowLoginPop: function () {
-        document.getElementById('login_pop').style.display = 'block'
-        document.getElementById('stone_mask').style.display = 'block'
+        this.$router.push({ name: 'login' })
       },
       detailLogin: function () {
-        if (document.getElementById('pdLogin').value === 'true') {
-
-        } else {
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (!isLogin) {
           this.ShowLoginPop()
         }
-        // window.location.href = 'http://www.iplaystone.com/static/web/login.html?history=' + encodeURIComponent(window.location.href)
       },
       isAdmin: function (temp, data) { // 删除 置顶 加精
         this.isPopInfo.isMaskShow = true
@@ -676,105 +831,8 @@
         return ar
       }
     },
-    created: function () {
-      this.postId = this.$route.params.postId
-      this.circleId = this.$route.params.circleId
-      this.cur = this.$route.params.onPage
-      window.addEventListener('scroll', this.handleScroll)
-      var vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/circle/info',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        this.HdInfoData = res.data.info
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/user/info',
-        method: 'jsonp',
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (res.data.code === 200) {
-          this.isLogin = true
-        } else {
-          this.isLogin = false
-        }
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/post/detail-of-circle-post',
-        method: 'jsonp',
-        params: {
-          'post_id': this.postId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (res.data.code === 200) {
-          res.data.info.public_tags_length = res.data.info.public_tags.length
-          this.DetailLandlord = res.data.info
-          // console.log(this.DetailLandlord)
-          this.DetailLandlord['onLandlord'] = false
-        } else if (res.data.code === 404) {
-          var url = 'http://stone.snail.com/error/404.html?from=circle&type=1&circleId=' + this.circleId
-          window.location.href = url
-        }
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/comment/list',
-        method: 'jsonp',
-        params: {
-          'post_id': this.postId,
-          'page': this.cur,
-          'only_owner': 0
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['UserNickName'] = ''
-          res.data.list[i]['isMoudleListInput'] = false
-          res.data.list[i]['more'] = true
-          if (res.data.list[i].reply_num > 0) {
-            res.data.list[i]['isReplay'] = false
-          } else {
-            res.data.list[i]['isReplay'] = true
-          }
-          if (res.data.list[i].replies !== undefined) {
-            if (res.data.list[i].replies.length > 0) {
-              res.data.list[i].replies = res.data.list[i].replies.splice(0, 5)
-            }
-          }
-        }
-        this.DetailList = res.data.list
-        this.all = res.data.totalPage
-        if (res.data.totalPage === 0) {
-          this.all = 1
-        }
-        if (this.cur > 1) {
-          this.isOne = false // 第二页 楼主不显示
-        } else {
-          this.isOne = true
-        }
-      })
-    },
     mounted: function () {
+      window.addEventListener('scroll', this.handleScroll)
       const s = document.createElement('script')
       s.type = 'text/javascript'
       s.src = '//static.snail.com/js/stone/v2/statistics_ty_v2.source.js'
@@ -868,5 +926,5 @@
 </script>
 
 <style>
-  @import './sass/stylesheets/SocialDetail.css'
+@import './sass/stylesheets/SocialDetail.css';
 </style>

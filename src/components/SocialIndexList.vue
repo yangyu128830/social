@@ -85,7 +85,6 @@ export default {
     EnlargePicture: EnlargePicture
   },
   watch: {
-    currentPage: 'requestData',
     list: {
       handler: function (val, oldval) {
         // console.log(val)
@@ -93,7 +92,6 @@ export default {
     }
   },
   ready () {
-    this.requestData()
     window.addEventListener('scroll', this.handleScroll)
   },
   destroyed () {
@@ -101,11 +99,114 @@ export default {
   },
   data () {
     return {
-      list: [],
-      allTags: [],
+      list: [
+        {
+          id: 1,
+          title: '【公告】欢迎来到游戏社区，请遵守社区规范',
+          is_official: 1,
+          is_top: 1,
+          tags: [],
+          text: '',
+          images: [],
+          username: '管理员',
+          user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20icon%20professional%20admin&image_size=square',
+          created_at: '2024-01-01 10:00:00',
+          view_count: 10000,
+          comment_count: 500,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 2,
+          title: '新人求助，这个游戏怎么玩？',
+          is_official: 0,
+          is_top: 0,
+          tags: [
+            { name: '新手', text: '新手', mark: '' }
+          ],
+          text: '大家好，我是刚入坑的新人，请问这个游戏有什么入门攻略吗？感觉有点难上手...',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20screenshot%20beginner%20tutorial&image_size=square_hd'
+          ],
+          username: '新手玩家',
+          user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20avatar%20cartoon%20character&image_size=square',
+          created_at: '2024-01-15 14:30:00',
+          view_count: 2560,
+          comment_count: 128,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 3,
+          title: '分享一下我的通关攻略（含视频）',
+          is_official: 0,
+          is_top: 0,
+          tags: [
+            { name: '攻略', text: '攻略', mark: '' },
+            { name: '精华', text: '精华', mark: '' }
+          ],
+          text: '经过一周的努力，终于通关了！在这里分享一下我的心得和攻略视频，希望对大家有帮助。<br><br>首先说一下装备选择，我推荐前期用...',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20walkthrough%20guide%20screenshot&image_size=square_hd',
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=boss%20fight%20gameplay%20action&image_size=square_hd'
+          ],
+          username: '攻略达人',
+          user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20gamer%20character&image_size=square',
+          created_at: '2024-01-14 09:15:00',
+          view_count: 8920,
+          comment_count: 356,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 4,
+          title: '今天的活动真不错，拿到了限定皮肤！',
+          is_official: 0,
+          is_top: 0,
+          tags: [
+            { name: '活动', text: '活动', mark: '' }
+          ],
+          text: '终于肝完活动了，拿到了限定皮肤，太开心了！晒一下成果～',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20reward%20skin%20celebration&image_size=square_hd'
+          ],
+          username: '欧皇玩家',
+          user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20lucky%20happy&image_size=square',
+          created_at: '2024-01-13 20:45:00',
+          view_count: 1890,
+          comment_count: 89,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 5,
+          title: '关于游戏平衡性的一些个人看法',
+          is_official: 0,
+          is_top: 0,
+          tags: [
+            { name: '讨论', text: '讨论', mark: '' }
+          ],
+          text: '最近玩了一段时间，感觉某些职业的平衡性确实有问题。比如A职业伤害太高，而B职业又太弱了。想听听大家的看法...',
+          images: [],
+          username: '平衡党',
+          user_photo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20thinker%20serious&image_size=square',
+          created_at: '2024-01-12 16:20:00',
+          view_count: 3450,
+          comment_count: 234,
+          flag: false,
+          showindex: 0
+        }
+      ],
+      allTags: [
+        { id: 1, name: '新手' },
+        { id: 2, name: '攻略' },
+        { id: 3, name: '活动' },
+        { id: 4, name: '讨论' },
+        { id: 5, name: '反馈' }
+      ],
       circleId: '',
       cur: 1,
-      all: 1,
+      all: 5,
       pageSize: 20,
       tags: '',
       order: 'time',
@@ -186,86 +287,17 @@ export default {
       this.$refs.page.send(1)
     },
     ShowHtml: function (order, page) {
-      const vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/post/list-of-circle-post',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId,
-          'tag_id': this.tags,
-          'order': order,
-          'page': page,
-          'pagesize': this.pageSize
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['flag'] = false
-          res.data.list[i]['showindex'] = 0
-        }
-        this.list = res.data.list
-        this.all = res.data.totalPage
-        if (res.data.totalPage === 0) {
-          this.all = 1
-        }
-      })
+      this.cur = page
+      this.ordername = order === 'hot' ? '热门排序' : '时间排序'
     }
   },
   created: function () {
-    this.circleId = this.$route.params.circleId
-    // this.circleId = 8
-    window.addEventListener('scroll', this.handleScroll)
-    const vm = this
-    const Jdata = {
-      'circle_id': this.circleId,
-      'tag_id': this.tags,
-      'order': this.order,
-      'page': 1,
-      'pagesize': this.pageSize
-    }
-    vm.$http({
-      url: '//moment.snail.com/api/v1/post/list-of-circle-post',
-      method: 'jsonp',
-      params: Jdata,
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      for (var i in res.data.list) {
-        res.data.list[i]['flag'] = false
-        res.data.list[i]['showindex'] = 0
-      }
-      this.list = res.data.list
-      this.all = res.data.totalPage
-      if (res.data.totalPage === 0) {
-        this.all = 1
-      }
-    })
-    vm.$http({
-      url: '//moment.snail.com/api/v1/circle/all-tags',
-      method: 'jsonp',
-      params: {
-        'circle_id': this.circleId
-      },
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      this.allTags = res.body.tags
-    })
+    this.circleId = this.$route.params.circleId || 1
   }
 }
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-   @import '../sass/stylesheets/SocialIndexList.css'
+<style>
+@import '../sass/stylesheets/SocialIndexList.css';
 </style>

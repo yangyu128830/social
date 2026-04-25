@@ -1,46 +1,68 @@
 <template>
-  <div id="app" class="app clearfix">
-    <input type="hidden" id="pdLogin" value="sdd"/>
-    <router-view :key="key"></router-view>
+  <div>
+    <input type="hidden" id="pdLogin" :value="pdLoginValue"/>
+    <SiteHeader v-if="!isLoginPage"></SiteHeader>
+    <div id="app" class="app clearfix" v-bind:class="{'has-site-header': !isLoginPage}">
+      <router-view :key="key"></router-view>
+    </div>
   </div>
 </template>
 
 <script>
-// import statistics from 'http://static.snail.com/js/stone/v2/statistics_ty_v2.source.js'
+import SiteHeader from './components/SiteHeader.vue'
 export default {
   name: 'app',
-  computed: {
-    key () {
-      return this.$route.name !== undefined ? this.$route.name + +new Date() : this.$route + +new Date()
+  components: {
+    SiteHeader
+  },
+  data: function () {
+    return {
+      pdLoginValue: 'false'
     }
   },
-  mounted () {
-    const s = document.createElement('script')
-    s.type = 'text/javascript'
-    s.src = 'http://static.snail.com/js/stone/v2/statistics_ty_v2.source.js'
-    document.body.appendChild(s)
+  computed: {
+    key: function () {
+      return this.$route.name ? this.$route.name + '-' + Date.now() : 'route-' + Date.now()
+    },
+    isLoginPage: function () {
+      return this.$route.name === 'login' || this.$route.name === 'register'
+    }
   },
-  created: function () {
-    var vm = this
-    vm.$http({
-      url: '//moment.snail.com/api/v1/user/info',
-      method: 'jsonp',
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
+  mounted: function () {
+    this.initLoginState()
+    this.loadStatisticsScript()
+  },
+  methods: {
+    initLoginState: function () {
+      this.pdLoginValue = localStorage.getItem('isLogin') === 'true' ? 'true' : 'false'
+    },
+    loadStatisticsScript: function () {
+      if (document.getElementById('statistics-script')) {
+        return
       }
-    }).then(function (res) {
-      if (res.data.code === 200) {
-        document.getElementById('pdLogin').value = 'true'
-      } else {
-        document.getElementById('pdLogin').value = 'false'
-      }
-    })
+      var s = document.createElement('script')
+      s.id = 'statistics-script'
+      s.type = 'text/javascript'
+      s.src = 'https://static.snail.com/js/stone/v2/statistics_ty_v2.source.js'
+      s.async = true
+      document.body.appendChild(s)
+    }
   }
 }
 </script>
 
-<style >
-   @import './sass/stylesheets/SocialPublic.css'
+<style>
+@import './sass/stylesheets/SocialPublic.css';
+</style>
+
+<style>
+#stone_header {
+  display: none;
+}
+.app {
+  padding-top: 0;
+}
+.app.has-site-header {
+  padding-top: 60px;
+}
 </style>

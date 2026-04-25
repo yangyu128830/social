@@ -32,20 +32,34 @@
         joinText: '已加入'
       }
     },
+    created: function () {
+      if (!this.HdInfoData || !this.HdInfoData.id) {
+        this.$emit('update:HdInfoData', {
+          id: 1,
+          game_id: 1001,
+          name: '游戏社区',
+          description: '欢迎来到游戏社区，分享游戏心得，讨论游戏攻略',
+          icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20community%20logo%20icon&image_size=square',
+          is_joined: true,
+          is_admin: false,
+          shop_url: 'https://example.com/shop'
+        })
+      }
+    },
     watch: {
       HdInfoData: function (value) {}
     },
     methods: {
       ShowLoginPop: function () {
-        document.getElementById('login_pop').style.display = 'block'
-        document.getElementById('stone_mask').style.display = 'block'
+        this.$router.push({ name: 'login' })
       },
       dataDetails: function () {
         this.joinText = '退出'
       },
       // 发起讨论
       goDiscussion: function (qzId) {
-        if (document.getElementById('pdLogin').value === 'true') {
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (isLogin) {
           this.$router.push({name: 'SocialPost', params: {circleId: qzId}})
         } else {
           this.ShowLoginPop()
@@ -53,44 +67,24 @@
       },
       // Join quanzi
       JoinQz: function (qzId, temp) {
-        if (document.getElementById('pdLogin').value === 'true') {
-          let JoinUrl = '//moment.snail.com/api/v1/circle/join'
-          this.JoinState(qzId, JoinUrl, 'join', temp)
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (isLogin) {
+          this.HdInfoData.is_joined = true
         } else {
           this.ShowLoginPop()
         }
       },
       QuitQz: function (qzId, temp) {
-        if (document.getElementById('pdLogin').value === 'true') {
-          let QuitUrl = '//moment.snail.com/api/v1/circle/leave'
-          this.JoinState(qzId, QuitUrl, 'quit', temp)
+        const isLogin = localStorage.getItem('isLogin') === 'true'
+        if (isLogin) {
+          this.HdInfoData.is_joined = false
         } else {
           this.ShowLoginPop()
         }
-      },
-      JoinState: function (qzId, url, flag) {
-        const vm = this
-        vm.$http({
-          url: url,
-          method: 'jsonp',
-          params: {'circle_id': qzId},
-          jsonp: 'callback',
-          emulateJSON: true,
-          headers: {
-            'Content-Type': 'x-www-from-urlencoded'
-          }
-        }).then(function (res) {
-          if (flag === 'join') {
-            this.HdInfoData.is_joined = true
-          } else if (flag === 'quit') {
-            this.HdInfoData.is_joined = false
-          }
-        })
       }
-    },
-    created: function () {}
+    }
   }
 </script>
-<style scoped>  
-    @import '../sass/stylesheets/SocialIndexHeader.css'
+<style>
+@import '../sass/stylesheets/SocialIndexHeader.css';
 </style>

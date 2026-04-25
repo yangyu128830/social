@@ -42,50 +42,64 @@ export default {
       info: {},
       isLogin: false,
       myCircleListDetail: []
-      // showMoreMyCircle: true
+    }
+  },
+  computed: {
+    isLoginFromStorage () {
+      return localStorage.getItem('isLogin') === 'true'
+    },
+    userInfoFromStorage () {
+      const info = localStorage.getItem('userInfo')
+      if (info) {
+        return JSON.parse(info)
+      }
+      return {}
     }
   },
   methods: {
     showMoreMyCircleBtn: function () {
       this.showMoreMyCircle = false
+    },
+    initUserData () {
+      if (this.isLoginFromStorage) {
+        this.isLogin = true
+        const userInfo = this.userInfoFromStorage
+        this.info = {
+          photo: userInfo.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20gamer%20character&image_size=square',
+          nickname: userInfo.nickname || '玩家',
+          introduce: '这个人很懒，什么都没留下...'
+        }
+        this.myCircleListDetail = [
+          {
+            id: 1,
+            name: '游戏社区',
+            logo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20community%20logo%20icon&image_size=square'
+          },
+          {
+            id: 4,
+            name: '二次元游戏',
+            logo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20game%20logo%20icon&image_size=square'
+          }
+        ]
+      } else {
+        this.isLogin = false
+        this.info = {
+          photo: 'http://www.iplaystone.com/static/common/images/loginPic.png',
+          nickname: '游客',
+          introduce: ''
+        }
+        this.myCircleListDetail = []
+      }
     }
   },
   created: function () {
-    var vm = this
-    vm.$http({
-      url: '//moment.snail.com/api/v1/user/info',
-      method: 'jsonp',
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      if (res.data.code === 200) {
-        this.info = res.data.info
-        this.isLogin = true
-      }
-    })
-    vm.$http({
-      url: '//moment.snail.com/api/v1/user/my-circles',
-      method: 'jsonp',
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      if (res.data.code === 200) {
-        this.myCircleListDetail = res.data.list
-        if (res.data.list.length < 7) {
-          document.getElementById('showMoreMyCircle').style.display = 'none'
-          document.getElementById('myCircleList').style.height = 'auto'
-        }
-      }
-    })
+    this.initUserData()
+  },
+  mounted () {
+    this.initUserData()
   }
 }
 </script>
-<style scoped>
-  @import '../sass/stylesheets/SocialPeoInfo.css'
+<style>
+@import '../sass/stylesheets/SocialPeoInfo.css';
 </style>

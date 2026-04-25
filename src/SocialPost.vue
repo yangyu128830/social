@@ -69,9 +69,21 @@
     },
     data () {
       return {
-        tags: [],
-        topics: [],
-        circleId: '',
+        tags: [
+          { id: 1, name: '新手' },
+          { id: 2, name: '攻略' },
+          { id: 3, name: '活动' },
+          { id: 4, name: '讨论' },
+          { id: 5, name: '反馈' }
+        ],
+        topics: [
+          { topic_id: 101, topic_name: '新手入门', isActive: false },
+          { topic_id: 102, topic_name: '游戏攻略', isActive: false },
+          { topic_id: 103, topic_name: '装备讨论', isActive: false },
+          { topic_id: 104, topic_name: '组队招募', isActive: false },
+          { topic_id: 105, topic_name: '问题反馈', isActive: false }
+        ],
+        circleId: 1,
         title: '',
         content: '',
         tag: '',
@@ -210,48 +222,13 @@
       }
     },
     created: function () {
-      this.circleId = this.$route.params.circleId
-      var vm = this
-      vm.$http({
-        url: '//moment.snail.com/api/v1/circle/private-tags',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        this.tags = res.data.tags
-      })
-      vm.$http({
-        url: '//moment.snail.com/api/v1/circle/get-topics',
-        method: 'jsonp',
-        params: {
-          'circle_id': this.circleId
-        },
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (res.body.code === 200) {
-          if (res.body.topics.length === 0 || res.body.topics.length === 1) {
-            this.isTopsList = false
-            if (res.body.topics.length === 1) {
-              this.topicsId.push('' + res.body.topics[0].topic_id + '')
-            }
-          } else {
-            for (let i in res.body.topics) {
-              res.body.topics[i]['isActive'] = false
-            }
-            this.topics = res.body.topics
-          }
-        }
-      })
+      this.circleId = this.$route.params.circleId || 1
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      if (!isLogin) {
+        this.$router.push({ name: 'login' })
+        return
+      }
+      document.getElementById('pdLogin').value = isLogin ? 'true' : 'false'
     },
     mounted () {
       var editor = new E('#editorElem')
@@ -358,5 +335,5 @@
 </script>
 
 <style>
-  @import './sass/stylesheets/SocialPost.css'
+@import './sass/stylesheets/SocialPost.css';
 </style>

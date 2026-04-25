@@ -94,7 +94,6 @@ export default {
     pagination: pagination
   },
   watch: {
-    currentPage: 'requestData',
     list: {
       handler: function (val, oldval) {
         // console.log(val)
@@ -102,7 +101,6 @@ export default {
     }
   },
   ready () {
-    this.requestData()
     window.addEventListener('scroll', this.handleScroll)
   },
   destroyed () {
@@ -110,10 +108,81 @@ export default {
   },
   data () {
     return {
-      list: [],
+      list: [
+        {
+          id: 101,
+          circle_id: 1,
+          circle_name: '游戏社区',
+          circle_logo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20community%20logo%20icon&image_size=square',
+          circle_is_joined: true,
+          title: '【重大更新】新版本上线，全新玩法等你体验！',
+          text: '亲爱的玩家们，我们即将迎来重大版本更新！本次更新将带来全新的游戏玩法、精美的角色皮肤和更多精彩活动。<br><br>更新内容包括：<br>1. 全新副本系统<br>2. 角色技能优化<br>3. 新地图开放<br>敬请期待！',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20update%20banner%20celebration&image_size=square_hd'
+          ],
+          user_nickname: '官方运营',
+          created_at: '2024-01-20 10:00:00',
+          view_count: 15680,
+          comment_count: 356,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 102,
+          circle_id: 2,
+          circle_name: '武侠世界',
+          circle_logo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=martial%20arts%20game%20logo%20icon&image_size=square',
+          circle_is_joined: false,
+          title: '求组队！江湖副本开荒求带',
+          text: '刚入坑武侠世界，江湖副本打不过，有没有大佬带带萌新？可以语音，可以躺！',
+          images: [],
+          user_nickname: '武侠萌新',
+          created_at: '2024-01-20 09:30:00',
+          view_count: 2560,
+          comment_count: 45,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 103,
+          circle_id: 3,
+          circle_name: '策略游戏',
+          circle_logo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=strategy%20game%20logo%20icon&image_size=square',
+          circle_is_joined: false,
+          title: '分享一个超好用的阵型搭配',
+          text: '经过多次测试，我发现这个阵型搭配在PVP中胜率超高！分享给大家：<br><br>前排：2个重装坦克<br>中排：3个远程输出<br>后排：2个辅助治疗<br>亲测好用，大家可以试试！',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20strategy%20formation%20layout&image_size=square_hd'
+          ],
+          user_nickname: '策略大师',
+          created_at: '2024-01-19 16:20:00',
+          view_count: 8920,
+          comment_count: 128,
+          flag: false,
+          showindex: 0
+        },
+        {
+          id: 104,
+          circle_id: 4,
+          circle_name: '二次元游戏',
+          circle_logo: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20game%20logo%20icon&image_size=square',
+          circle_is_joined: true,
+          title: '新角色抽卡结果，大家看看欧不欧',
+          text: '今天新角色上线，准备了100抽，结果：<br><br>10抽出五星！<br>30抽出角色专武！<br>今天运气也太好了吧！大家抽了多少发出的？',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20game%20gacha%20celebration&image_size=square_hd'
+          ],
+          user_nickname: '欧皇降临',
+          created_at: '2024-01-19 14:00:00',
+          view_count: 5680,
+          comment_count: 234,
+          flag: false,
+          showindex: 0
+        }
+      ],
       circleId: '',
       cur: 1,
-      all: 1,
+      all: 2,
       pageSize: 10,
       showFlag: -1,
       tumbCurrent: 0,
@@ -128,45 +197,24 @@ export default {
   },
   methods: {
     ShowLoginPop: function () {
-      document.getElementById('login_pop').style.display = 'block'
-      document.getElementById('stone_mask').style.display = 'block'
+      this.$router.push({ name: 'login' })
     },
     // Join quanzi
     JoinQz: function (qzId, temp) {
-      if (document.getElementById('pdLogin').value === 'true') {
-        let JoinUrl = '//moment.snail.com/api/v1/circle/join'
-        this.JoinState(qzId, JoinUrl, 'join', temp)
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      if (isLogin) {
+        this.list[temp].circle_is_joined = true
       } else {
-        // alert('清闲登陆1')
         this.ShowLoginPop()
       }
     },
     QuitQz: function (qzId, temp) {
-      if (document.getElementById('pdLogin').value === 'true') {
-        let QuitUrl = '//moment.snail.com/api/v1/circle/leave'
-        this.JoinState(qzId, QuitUrl, 'quit', temp)
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      if (isLogin) {
+        this.list[temp].circle_is_joined = false
       } else {
         this.ShowLoginPop()
       }
-    },
-    JoinState: function (qzId, url, flag, temp) {
-      const vm = this
-      vm.$http({
-        url: url,
-        method: 'jsonp',
-        params: {'circle_id': qzId},
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        if (flag === 'join') {
-          this.list[temp].circle_is_joined = true
-        } else if (flag === 'quit') {
-          this.list[temp].circle_is_joined = false
-        }
-      })
     },
     more: function () {
       if (this.drownReflush === true) {
@@ -235,71 +283,17 @@ export default {
       this.goTop()
     },
     ShowHtml: function (page) {
-      const vm = this
-      const Jdata = {
-        'page': page
-      }
-      vm.$http({
-        url: '//moment.snail.com/api/v1/post/list-of-hot-circle-post',
-        method: 'jsonp',
-        params: Jdata,
-        jsonp: 'callback',
-        emulateJSON: true,
-        headers: {
-          'Content-Type': 'x-www-from-urlencoded'
-        }
-      }).then(function (res) {
-        for (var i in res.data.list) {
-          res.data.list[i]['flag'] = false
-          res.data.list[i]['showindex'] = 0
-          this.list.push(res.data.list[i])
-        }
-        this.all = res.data.totalPage
-        if (res.data.totalPage === 0 || res.data.totalPage < 2) {
-          this.all = 1
-          this.load = false
-          this.drownReflushText = true
-          this.drownReflush = false
-        } else {
-          this.load = false
-          this.drownReflush = true
-          this.drownReflushText = true
-        }
-      })
+      this.cur = page
+      this.load = false
+      this.drownReflush = false
+      this.drownReflushText = true
     }
   },
   created: function () {
-    this.circleId = this.$route.params.circleId
-    window.addEventListener('scroll', this.handleScroll)
-    const vm = this
-    const Jdata = {
-      'page': 1
-    }
-    vm.$http({
-      url: '//moment.snail.com/api/v1/post/list-of-hot-circle-post',
-      method: 'jsonp',
-      params: Jdata,
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      for (var i in res.data.list) {
-        res.data.list[i]['flag'] = false
-        res.data.list[i]['showindex'] = 0
-      }
-      this.list = res.data.list
-      this.all = res.data.totalPage
-      if (res.data.totalPage === 0 || res.data.totalPage < 2) {
-        this.all = 1
-        this.drownReflush = false
-        this.drownReflushText = false
-      }
-    })
+    this.circleId = this.$route.params.circleId || 1
   }
 }
 </script>
-<style scoped>
-   @import '../sass/stylesheets/IndexList.css'
+<style>
+@import '../sass/stylesheets/IndexList.css';
 </style>

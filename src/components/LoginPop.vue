@@ -26,44 +26,18 @@ export default {
   },
   methods: {
     login: function () {
-      this.showMoreMyCircle = false
+      this.$router.push({ name: 'login' })
     },
     closepop: function () {
       this.ispop = false
     }
   },
   created: function () {
-    var vm = this
-    vm.$http({
-      url: '//moment.snail.com/api/v1/user/info',
-      method: 'jsonp',
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      if (res.data.code === 200) {
-        this.info = res.data.info
-        this.isLogin = true
-      }
-    })
-    vm.$http({
-      url: '//moment.snail.com/api/v1/user/my-circles',
-      method: 'jsonp',
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      if (res.data.code === 200) {
-        this.myCircleListDetail = res.data.list
-      }
-    })
+    const isLogin = localStorage.getItem('isLogin') === 'true'
+    document.getElementById('pdLogin').value = isLogin ? 'true' : 'false'
   }
 }
 </script>
-<style scoped>
-  @import '../sass/stylesheets/LoginPop.css'
+<style>
+@import '../sass/stylesheets/LoginPop.css';
 </style>

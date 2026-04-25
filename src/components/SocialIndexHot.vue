@@ -22,28 +22,44 @@ export default {
   name: 'SocialIndexHot',
   data () {
     return {
-      list: [ ]
+      list: [
+        {
+          id: 1,
+          circle_id: 1,
+          title: '新人必看！游戏入门指南汇总',
+          view_count: 56800
+        },
+        {
+          id: 2,
+          circle_id: 1,
+          title: '新版本更新内容详解',
+          view_count: 34200
+        },
+        {
+          id: 3,
+          circle_id: 1,
+          title: '最强武器排行榜TOP10',
+          view_count: 28900
+        },
+        {
+          id: 4,
+          circle_id: 1,
+          title: '组队招募！一起刷副本',
+          view_count: 19800
+        },
+        {
+          id: 5,
+          circle_id: 1,
+          title: '隐藏彩蛋大全，你发现了几个？',
+          view_count: 15600
+        }
+      ]
     }
-  },
-  created: function () {
-    const vm = this
-    vm.$http({
-      url: '//moment.snail.com/api/v1/post/hot-circle-post-top-ten',
-      method: 'jsonp',
-      params: {'page': 1},
-      jsonp: 'callback',
-      emulateJSON: true,
-      headers: {
-        'Content-Type': 'x-www-from-urlencoded'
-      }
-    }).then(function (res) {
-      this.list = res.data.list
-    })
   }
 }
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-   @import '../sass/stylesheets/SocialIndexHot.css'
+<style>
+@import '../sass/stylesheets/SocialIndexHot.css';
 </style>
