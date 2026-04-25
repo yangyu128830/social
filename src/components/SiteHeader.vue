@@ -15,7 +15,7 @@
             <router-link :to="{ name: 'GameZone' }" class="Nav-Link" :class="{ active: isActiveNav('GameZone') }">游戏专区</router-link>
           </li>
           <li class="Nav-Item">
-            <a href="javascript:;" class="Nav-Link">攻略中心</a>
+            <router-link :to="{ name: 'StrategyCenter' }" class="Nav-Link" :class="{ active: isActiveNav('StrategyCenter') }">攻略中心</router-link>
           </li>
           <li class="Nav-Item">
             <a href="javascript:;" class="Nav-Link">社区活动</a>
