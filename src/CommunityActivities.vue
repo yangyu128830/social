@@ -1,9 +1,59 @@
 <template>
   <div id="CommunityActivities" class="CommunityActivities">
-    <div class="Activities-Header bgWhite">
-      <div class="HeaderContent">
-        <h1 class="PageTitle">社区活动中心</h1>
-        <p class="PageSubtitle">参与游戏比赛，完成任务，赢取丰厚奖励！</p>
+    <div class="Activities-Carousel bgWhite">
+      <div class="Carousel-Container">
+        <div class="Carousel-Wrapper" :style="{ transform: 'translateX(' + (-currentSlide * 100) + '%)' }">
+          <div
+            class="Carousel-Slide"
+            v-for="(slide, index) in carouselSlides"
+            :key="slide.id"
+          >
+            <div class="Slide-Content">
+              <div class="Slide-Info">
+                <h2 class="Slide-Title">{{ slide.title }}</h2>
+                <p class="Slide-Subtitle">{{ slide.subtitle }}</p>
+                <div class="Slide-Meta">
+                  <span class="Meta-Item">
+                    <span class="Meta-Icon Prize-Icon"></span>
+                    <span class="Meta-Text">{{ slide.prize }}</span>
+                  </span>
+                  <span class="Meta-Item">
+                    <span class="Meta-Icon Players-Icon"></span>
+                    <span class="Meta-Text">已报名 {{ slide.registeredPlayers }} 人</span>
+                  </span>
+                </div>
+                <div class="Slide-Actions">
+                  <button class="Slide-Btn Primary" @click="viewTournamentDetail(slide.tournament)">
+                    立即参与
+                  </button>
+                  <button class="Slide-Btn Secondary" @click="viewTournamentDetail(slide.tournament)">
+                    了解详情
+                  </button>
+                </div>
+              </div>
+              <div class="Slide-Image">
+                <img :src="slide.image" :alt="slide.title" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="Carousel-Navigations">
+          <button class="Nav-Btn Prev" @click="prevSlide">
+            <span class="Nav-Arrow"></span>
+          </button>
+          <button class="Nav-Btn Next" @click="nextSlide">
+            <span class="Nav-Arrow"></span>
+          </button>
+        </div>
+        <div class="Carousel-Indicators">
+          <span
+            class="Indicator"
+            :class="{ active: index === currentSlide }"
+            v-for="(slide, index) in carouselSlides"
+            :key="index"
+            @click="goToSlide(index)"
+          ></span>
+        </div>
       </div>
     </div>
 
@@ -1079,10 +1129,25 @@ export default {
         coins: 15680,
         items: 12
       },
-      hotActivities: []
+      hotActivities: [],
+      currentSlide: 0,
+      carouselTimer: null
     }
   },
   computed: {
+    carouselSlides () {
+      const activeTournaments = this.tournaments.filter(t => t.status === 'ongoing' || t.status === 'upcoming')
+      return activeTournaments.slice(0, 4).map(t => ({
+        id: t.id,
+        title: t.name,
+        subtitle: t.description,
+        prize: t.prize,
+        registeredPlayers: t.registeredPlayers,
+        image: t.cover,
+        tournament: t,
+        status: t.status
+      }))
+    },
     selectedMyActivityTournament () {
       if (!this.selectedMyActivity) return {}
       return this.tournaments.find(t => t.id === this.selectedMyActivity.id) || {}
@@ -1392,12 +1457,53 @@ export default {
       this.hideCancelConfirm()
       this.hideMyActivityModal()
       alert('已成功取消报名！')
+    },
+    prevSlide () {
+      if (this.currentSlide > 0) {
+        this.currentSlide--
+      } else {
+        this.currentSlide = this.carouselSlides.length - 1
+      }
+      this.resetAutoPlay()
+    },
+    nextSlide () {
+      if (this.currentSlide < this.carouselSlides.length - 1) {
+        this.currentSlide++
+      } else {
+        this.currentSlide = 0
+      }
+      this.resetAutoPlay()
+    },
+    goToSlide (index) {
+      this.currentSlide = index
+      this.resetAutoPlay()
+    },
+    startAutoPlay () {
+      if (this.carouselSlides.length > 1) {
+        this.carouselTimer = setInterval(() => {
+          this.nextSlide()
+        }, 5000)
+      }
+    },
+    stopAutoPlay () {
+      if (this.carouselTimer) {
+        clearInterval(this.carouselTimer)
+        this.carouselTimer = null
+      }
+    },
+    resetAutoPlay () {
+      this.stopAutoPlay()
+      this.startAutoPlay()
     }
   },
   mounted () {
     this.hotActivities = [...this.tournaments]
       .sort((a, b) => b.registeredPlayers - a.registeredPlayers)
       .slice(0, 5)
+    this.startAutoPlay()
+  },
+  beforeDestroy () {
+    this.stopAutoPlay()
   }
 }
 </script>
@@ -1406,6 +1512,220 @@ export default {
 .CommunityActivities {
   width: 1002px;
   margin: 0 auto;
+}
+
+.Activities-Carousel {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.Carousel-Container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.Carousel-Wrapper {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.Carousel-Slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.Slide-Content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 30px 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.Slide-Info {
+  flex: 1;
+  color: #fff;
+  max-width: 500px;
+}
+
+.Slide-Title {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.Slide-Subtitle {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.Slide-Meta {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.Slide-Meta .Meta-Item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.Slide-Meta .Meta-Icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.8;
+}
+
+.Slide-Meta .Meta-Text {
+  opacity: 0.95;
+}
+
+.Slide-Actions {
+  display: flex;
+  gap: 12px;
+}
+
+.Slide-Btn {
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+}
+
+.Slide-Btn.Primary {
+  background: #fff;
+  color: #667eea;
+}
+
+.Slide-Btn.Primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.Slide-Btn.Secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.Slide-Btn.Secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.Slide-Image {
+  flex-shrink: 0;
+  width: 340px;
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.Slide-Image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Carousel-Navigations {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 0 16px;
+}
+
+.Nav-Btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.Nav-Btn:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+.Nav-Arrow {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #666;
+  border-right: 2px solid #666;
+}
+
+.Nav-Btn.Prev .Nav-Arrow {
+  transform: rotate(-135deg);
+  margin-left: 3px;
+}
+
+.Nav-Btn.Next .Nav-Arrow {
+  transform: rotate(45deg);
+  margin-right: 3px;
+}
+
+.Carousel-Indicators {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.Indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.Indicator:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.Indicator.active {
+  width: 24px;
+  border-radius: 4px;
+  background: #fff;
 }
 
 .Activities-Header {
