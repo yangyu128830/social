@@ -10,6 +10,7 @@ import GameDetail from '@/GameDetail'
 import GameTopicDetail from '@/GameTopicDetail'
 import UserProfile from '@/UserProfile'
 import StrategyCenter from '@/StrategyCenter'
+import StrategyTopicDetail from '@/StrategyTopicDetail'
 
 Vue.use(Router)
 
@@ -123,6 +124,15 @@ export default new Router({
       component: StrategyCenter,
       meta: {
         title: '攻略中心',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/strategy-center/topic/:topicId',
+      name: 'StrategyTopicDetail',
+      component: StrategyTopicDetail,
+      meta: {
+        title: '攻略话题详情',
         keepAlive: false
       }
     }

@@ -650,14 +650,14 @@ export default {
       this.selectedGameCategory = categoryId
     },
     viewHotDiscussion (item) {
-      console.log('查看热门讨论:', item.title)
+      this.$router.push({ name: 'StrategyTopicDetail', params: { topicId: item.id } })
     },
     enterGameGuide (game) {
       console.log('进入游戏攻略:', game.name)
       this.$router.push({ name: 'GameDetail', params: { gameId: game.id } })
     },
     viewGuide (guide) {
-      console.log('查看攻略:', guide.title)
+      this.$router.push({ name: 'StrategyTopicDetail', params: { topicId: guide.id } })
     },
     viewMoreNewbieGuides () {
       console.log('查看更多新手攻略')
