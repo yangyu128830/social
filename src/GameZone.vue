@@ -258,7 +258,12 @@
             <h4 class="ModuleTitle">活跃用户</h4>
           </div>
           <div class="ActiveUserList">
-            <div class="ActiveUserItem" v-for="user in activeUsers" :key="user.id">
+            <div 
+              class="ActiveUserItem" 
+              v-for="user in activeUsers" 
+              :key="user.id"
+              @click="goToUserProfile(user)"
+            >
               <img class="UserAvatar" :src="user.avatar" :alt="user.nickname" />
               <div class="UserInfo">
                 <span class="UserName">{{ user.nickname }}</span>
@@ -922,6 +927,9 @@ export default {
       this.topics.unshift(newTopic)
       this.hideCreateTopicModal()
       alert('话题发布成功！')
+    },
+    goToUserProfile (user) {
+      this.$router.push({ name: 'UserProfile', params: { userId: user.id } })
     }
   },
   mounted () {
