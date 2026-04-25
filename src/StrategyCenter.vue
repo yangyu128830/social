@@ -611,11 +611,11 @@ export default {
   computed: {
     filteredGames () {
       let games = [...this.games]
-      
+
       if (this.selectedGameCategory !== 'all') {
         games = games.filter(g => g.category === this.selectedGameCategory)
       }
-      
+
       if (this.searchKeyword.trim()) {
         const keyword = this.searchKeyword.toLowerCase()
         games = games.filter(g =>
@@ -624,7 +624,7 @@ export default {
           g.tags.some(t => t.toLowerCase().includes(keyword))
         )
       }
-      
+
       return games
     }
   },
