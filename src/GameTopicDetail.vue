@@ -329,6 +329,148 @@ export default {
           viewCount: 25680,
           replyCount: 568,
           likeCount: 890
+        },
+        {
+          id: 4,
+          gameId: 2,
+          title: 'S37赛季最强射手排行，马可波罗登顶',
+          excerpt: '新赛季更新后，射手环境发生了很大变化。经过一周的实战测试，我整理出了当前版本的T0-T3射手排行...',
+          fullContent: '<p>新赛季更新后，射手环境发生了很大变化。经过一周的实战测试，我整理出了当前版本的T0-T3射手排行。</p><p><br></p><h4>T0级别（版本答案）</h4><p><strong>1. 马可波罗</strong></p><p>真伤机制在当前版本尤为强势，前期对线压制力强，后期团战输出稳定。</p><p><br></p><p><strong>2. 公孙离</strong></p><p>多段位移机制让她成为最灵活的射手，操作上限极高，会玩的公孙离很难被针对。</p><p><br></p><h4>T1级别（强势选择）</h4><p>狄仁杰、孙尚香、伽罗</p><p><br></p><h4>T2级别（尚可使用）</h4><p>后羿、鲁班七号、虞姬</p><p><br></p><p>以上排行仅供参考，具体选择还需根据阵容搭配和个人熟练度决定。</p>',
+          images: [],
+          tagType: 'strategy',
+          tagName: '攻略',
+          authorName: '王者大神',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20esports%20player%20character&image_size=square',
+          createdAt: '2024-01-20 10:20',
+          viewCount: 18960,
+          replyCount: 456,
+          likeCount: 567
+        },
+        {
+          id: 8,
+          gameId: 4,
+          title: '新赛季灵敏度设置分享，附压枪教学',
+          excerpt: '很多小伙伴问我灵敏度怎么调，今天分享一下我的设置。首先是第三人称不开镜...',
+          fullContent: '<p>很多小伙伴问我灵敏度怎么调，今天分享一下我的设置，以及一些压枪技巧。</p><p><br></p><h4>一、灵敏度设置</h4><p><strong>第三人称不开镜：</strong>100%</p><p><strong>第一人称不开镜：</strong>88%</p><p><strong>红点/全息/机瞄：</strong>50%</p><p><strong>2倍镜：</strong>30%</p><p><strong>3倍镜：</strong>22%</p><p><strong>4倍镜：</strong>20%</p><p><strong>6倍镜：</strong>15%</p><p><strong>8倍镜：</strong>12%</p><p><br></p><h4>二、压枪技巧</h4><p>1. <strong>预瞄点控制</strong>：开镜前先将准星预瞄到敌人胸口位置</p><p>2. <strong>匀速下压</strong>：开枪时手指匀速向下滑动屏幕</p><p>3. <strong>节奏控制</strong>：不要一直按住开枪键，学会点射和连发切换</p><p>4. <strong>陀螺仪辅助</strong>：开启陀螺仪可以让压枪更加精准</p><p><br></p><p>以上设置仅供参考，大家可以根据自己的习惯进行微调。</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20pubg%20sensitivity%20settings%20screen&image_size=square_hd'
+          ],
+          tagType: 'strategy',
+          tagName: '攻略',
+          authorName: '吃鸡大神',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20pro%20gamer%20shooter&image_size=square',
+          createdAt: '2024-01-17 19:45',
+          viewCount: 28960,
+          replyCount: 789,
+          likeCount: 1230
+        },
+        {
+          id: 10,
+          gameId: 3,
+          title: '黑神话悟空BOSS战全攻略，灵虚子打法详解',
+          excerpt: '黑神话悟空中的BOSS战颇具挑战性，本文将详细讲解灵虚子等BOSS的打法技巧，包括招式分析、闪避时机和输出窗口...',
+          fullContent: '<p>黑神话悟空中的BOSS战颇具挑战性，本文将详细讲解灵虚子等BOSS的打法技巧。</p><p><br></p><h4>灵虚子BOSS详解</h4><p>灵虚子是游戏中遇到的第一个有难度的BOSS，掌握他的招式规律是通关的关键。</p><p><br></p><h4>招式分析</h4><p><strong>1. 普通攻击三连</strong></p><p>动作：向前挥砍三次</p><p>应对：闪避或格挡，注意最后一击有后撤步</p><p><br></p><p><strong>2. 突刺攻击</strong></p><p>动作：蓄力后向前冲刺</p><p>应对：向左右闪避，不要向后闪</p><p><br></p><p><strong>3. 范围剑气</strong></p><p>动作：挥剑释放多道剑气</p><p>应对：观察剑气轨迹，寻找间隙闪避</p><p><br></p><p><strong>4. 扑击</strong></p><p>动作：跃起后扑向玩家</p><p>应对：在他落地前闪避到安全位置</p><p><br></p><h4>输出时机</h4><p>每次闪避成功后都有短暂的输出窗口，建议使用轻攻击连段，不要贪刀。</p><p><br></p><p>祝大家早日通关！</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20boss%20fight%20strategy%20guide&image_size=square_hd'
+          ],
+          tagType: 'strategy',
+          tagName: '攻略',
+          authorName: '魂系老司机',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20souls%20veteran%20gamer&image_size=square',
+          createdAt: '2024-01-16 12:00',
+          viewCount: 45680,
+          replyCount: 1230,
+          likeCount: 3560
+        },
+        {
+          id: 11,
+          gameId: 1,
+          title: '4.6版本更新内容详解，新角色新地图全面解析',
+          excerpt: '原神4.6版本即将上线，本次更新将带来全新角色、新地图区域以及多项玩法优化。本文将为大家详细解读版本更新内容...',
+          fullContent: '<p>原神4.6版本即将上线，本次更新内容丰富，让我们一起来看看都有哪些新内容。</p><p><br></p><h4>一、全新角色</h4><p><strong>那维莱特</strong> - 五星水属性法器角色</p><p>定位：主C</p><p>核心机制：通过元素战技和元素爆发积攒"章印"，释放强力重击</p><p><br></p><h4>二、新地图区域</h4><p>枫丹地区将开放全新的水下探索区域，包含：</p><ul><li>新的秘境和宝箱</li><li>全新的海洋生物</li><li>水下战斗机制</li></ul><p><br></p><h4>三、玩法优化</h4><p>1. 深渊难度调整</p><p>2. 圣遗物界面优化</p><p>3. 好友系统升级</p><p>4. 多项UI改进</p><p><br></p><h4>四、活动预告</h4><p>版本期间将开启多个限时活动，包含原石、材料等丰厚奖励。</p><p><br></p><p>更多详细内容请关注官方公告，祝大家游戏愉快！</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20update%20announcement%20version%204.6&image_size=square_hd'
+          ],
+          tagType: 'activity',
+          tagName: '活动',
+          authorName: '原神官方',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20official%20game%20account&image_size=square',
+          createdAt: '2024-01-15 10:00',
+          viewCount: 89680,
+          replyCount: 2560,
+          likeCount: 8900
+        },
+        {
+          id: 12,
+          gameId: 2,
+          title: 'S37赛季更新预告，新英雄技能曝光',
+          excerpt: '王者荣耀S37赛季即将开启，全新英雄即将上线，技能机制曝光！同时还有多款新皮肤和赛季奖励等你来拿...',
+          fullContent: '<p>王者荣耀S37赛季即将开启，让我们一起看看都有哪些新内容。</p><p><br></p><h4>一、全新英雄</h4><p><strong>新英雄技能曝光</strong></p><p>定位：刺客/战士</p><p>特长：突进/收割</p><p><br></p><p>技能预览：</p><p><strong>被动技能</strong>：普攻附带额外伤害，对低血量敌人伤害提升</p><p><strong>一技能</strong>：向前冲刺，对路径上的敌人造成伤害并标记</p><p><strong>二技能</strong>：短暂蓄力后挥砍，对范围内敌人造成伤害并减速</p><p><strong>三技能</strong>：锁定一名敌人，造成大量伤害并获得护盾</p><p><br></p><h4>二、赛季皮肤</h4><p>S37赛季皮肤将于赛季更新后上线，获取方式与以往相同。</p><p><br></p><h4>三、平衡性调整</h4><p>新版本将对多位英雄进行平衡性调整，具体内容请关注正式服更新公告。</p><p><br></p><p>更多精彩内容敬请期待！</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20new%20hero%20season%20update&image_size=square_hd'
+          ],
+          tagType: 'activity',
+          tagName: '活动',
+          authorName: '王者荣耀官方',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20honor%20of%20kings%20official&image_size=square',
+          createdAt: '2024-01-14 14:30',
+          viewCount: 68960,
+          replyCount: 3450,
+          likeCount: 7800
+        },
+        {
+          id: 13,
+          gameId: 3,
+          title: '黑神话悟空DLC预告，新章节即将上线',
+          excerpt: '黑神话悟空首个DLC预告发布！全新章节、新BOSS、新武器系统即将上线，更多精彩内容敬请期待...',
+          fullContent: '<p>黑神话悟空首个DLC预告正式发布！全新章节即将上线，让我们一起看看都有哪些新内容。</p><p><br></p><h4>一、全新章节</h4><p>DLC将带来全新的故事章节，继续讲述悟空的冒险旅程。新章节将包含：</p><ul><li>全新的地图区域</li><li>新的剧情故事</li><li>多个新BOSS战</li></ul><p><br></p><h4>二、新武器系统</h4><p>DLC中将加入全新的武器系统，玩家可以：</p><ul><li>收集多种武器</li><li>自定义武器外观</li><li>学习新的招式技能</li></ul><p><br></p><h4>三、新游戏+模式</h4><p>通关主线后将解锁新游戏+模式，包含：</p><ul><li>更高难度的敌人</li><li>新的装备掉落</li><li>隐藏挑战内容</li></ul><p><br></p><h4>四、发售信息</h4><p>DLC具体发售日期和价格将在后续公布，请持续关注官方消息。</p><p><br></p><p>更多精彩内容敬请期待！</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20dlc%20announcement%20new%20chapter&image_size=square_hd'
+          ],
+          tagType: 'activity',
+          tagName: '活动',
+          authorName: '游戏科学官方',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20game%20science%20studio%20official&image_size=square',
+          createdAt: '2024-01-13 16:00',
+          viewCount: 125680,
+          replyCount: 5680,
+          likeCount: 15600
+        },
+        {
+          id: 14,
+          gameId: 1,
+          title: '春节活动预告，限定角色即将返场',
+          excerpt: '春节活动即将开启！多位限定角色即将返场，还有新年专属皮肤和海量福利等你来拿。活动时间、参与方式全解析...',
+          fullContent: '<p>春节活动即将开启！让我们一起看看都有哪些精彩内容。</p><p><br></p><h4>一、限定角色返场</h4><p>春节期间将有多位限定角色返场，包括：</p><ul><li>胡桃</li><li>钟离</li><li>甘雨</li><li>万叶</li></ul><p>具体返场时间和卡池安排请关注官方公告。</p><p><br></p><h4>二、新年专属皮肤</h4><p>春节期间将推出多款新年主题皮肤，包含角色皮肤和武器皮肤。</p><p><br></p><h4>三、海量福利活动</h4><p>1. <strong>登录奖励</strong>：连续登录可获得原石、材料等奖励</p><p>2. <strong>新春签到</strong>：每日签到领取丰厚奖励</p><p>3. <strong>限时活动</strong>：多个限时活动开启，包含原石、材料、武器等奖励</p><p>4. <strong>双倍掉落</strong>：部分资源副本双倍掉落</p><p><br></p><h4>四、活动时间</h4><p>春节活动预计将于1月底开启，持续约两周时间。</p><p><br></p><p>更多详细内容请关注官方后续公告，祝大家新年快乐！</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20spring%20festival%20event%20celebration&image_size=square_hd'
+          ],
+          tagType: 'activity',
+          tagName: '活动',
+          authorName: '原神运营团队',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20genshin%20impact%20operation%20team&image_size=square',
+          createdAt: '2024-01-12 09:00',
+          viewCount: 95680,
+          replyCount: 4560,
+          likeCount: 12500
+        },
+        {
+          id: 15,
+          gameId: 4,
+          title: '和平精英新版本机制变动，武器平衡性调整',
+          excerpt: '和平精英新版本即将上线，多项机制变动来袭！武器平衡性大调整，多款枪械属性改动，新载具、新道具全面解析...',
+          fullContent: '<p>和平精英新版本即将上线，让我们一起看看都有哪些重要改动。</p><p><br></p><h4>一、武器平衡性调整</h4><p><strong>突击步枪</strong></p><p>M416：伤害提升，后坐力略微增加</p><p>AKM：伤害提升，后坐力略微降低</p><p>SCAR-L：射速提升</p><p><br></p><p><strong>射手步枪</strong></p><p>SKS：伤害提升</p><p>SLR：后坐力降低</p><p>Mini14：弹匣容量增加</p><p><br></p><p><strong>狙击枪</strong></p><p>AWM：伤害略微降低</p><p>Kar98k：伤害提升</p><p><br></p><h4>二、新机制变动</h4><p>1. <strong>毒圈机制调整</strong>：缩圈速度和伤害进行了优化</p><p>2. <strong>物资刷新</strong>：高级物资刷新率调整</p><p>3. <strong>载具系统</strong>：新增多款载具，载具操控优化</p><p>4. <strong>投掷物</strong>：投掷物轨迹和伤害调整</p><p><br></p><h4>三、新道具上线</h4><p>新版本将上线多款新道具，包括：</p><ul><li>新型恢复道具</li><li>战术道具</li><li>载具改装配件</li></ul><p><br></p><p>更多详细内容请关注正式服更新公告。</p>',
+          images: [
+            'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20weapon%20balance%20patch%20notes&image_size=square_hd'
+          ],
+          tagType: 'activity',
+          tagName: '活动',
+          authorName: '和平精英官方',
+          authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20pubg%20mobile%20official%20account&image_size=square',
+          createdAt: '2024-01-11 11:30',
+          viewCount: 78960,
+          replyCount: 3890,
+          likeCount: 9800
         }
       ],
       comments: [
