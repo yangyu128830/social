@@ -393,11 +393,11 @@
         </div>
         <div class="ModalBody">
           <div class="ActivityInfoBox">
-            <img class="ActivityCover" :src="selectedTournament?.cover" :alt="selectedTournament?.name" />
+            <img class="ActivityCover" :src="selectedTournament.cover" :alt="selectedTournament.name" />
             <div class="ActivityInfo">
-              <h4 class="ActivityName">{{ selectedTournament?.name }}</h4>
-              <p class="ActivityGame">{{ selectedTournament?.game }}</p>
-              <p class="ActivityTime">{{ selectedTournament?.startDate }} - {{ selectedTournament?.endDate }}</p>
+              <h4 class="ActivityName">{{ selectedTournament.name }}</h4>
+              <p class="ActivityGame">{{ selectedTournament.game }}</p>
+              <p class="ActivityTime">{{ selectedTournament.startDate }} - {{ selectedTournament.endDate }}</p>
             </div>
           </div>
 
@@ -496,27 +496,27 @@
         </div>
         <div class="ModalBody DetailBody">
           <div class="DetailHeader">
-            <img class="DetailCover" :src="selectedTournament?.cover" :alt="selectedTournament?.name" />
+            <img class="DetailCover" :src="selectedTournament.cover" :alt="selectedTournament.name" />
             <div class="DetailInfo">
-              <h2 class="DetailName">{{ selectedTournament?.name }}</h2>
+              <h2 class="DetailName">{{ selectedTournament.name }}</h2>
               <div class="DetailMeta">
-                <span class="DetailTag GameTag">{{ selectedTournament?.game }}</span>
-                <span class="DetailStatus" :class="selectedTournament?.status">
-                  {{ getStatusText(selectedTournament?.status) }}
+                <span class="DetailTag GameTag">{{ selectedTournament.game }}</span>
+                <span class="DetailStatus" :class="selectedTournament.status">
+                  {{ getStatusText(selectedTournament.status) }}
                 </span>
               </div>
               <div class="DetailStats">
                 <div class="DetailStat">
                   <span class="StatLabel">比赛时间</span>
-                  <span class="StatValue">{{ selectedTournament?.startDate }} - {{ selectedTournament?.endDate }}</span>
+                  <span class="StatValue">{{ selectedTournament.startDate }} - {{ selectedTournament.endDate }}</span>
                 </div>
                 <div class="DetailStat">
                   <span class="StatLabel">报名人数</span>
-                  <span class="StatValue">{{ selectedTournament?.registeredPlayers }}/{{ selectedTournament?.maxPlayers }}</span>
+                  <span class="StatValue">{{ selectedTournament.registeredPlayers }}/{{ selectedTournament.maxPlayers }}</span>
                 </div>
                 <div class="DetailStat">
                   <span class="StatLabel">总奖池</span>
-                  <span class="StatValue PrizeAmount">{{ selectedTournament?.prize }}</span>
+                  <span class="StatValue PrizeAmount">{{ selectedTournament.prize }}</span>
                 </div>
               </div>
             </div>
@@ -525,7 +525,7 @@
           <div class="DetailContent">
             <div class="ContentSection">
               <h4 class="SectionTitle">活动介绍</h4>
-              <p class="ContentText">{{ selectedTournament?.description }}</p>
+              <p class="ContentText">{{ selectedTournament.description }}</p>
             </div>
 
             <div class="ContentSection">
@@ -568,7 +568,7 @@
           <button
             class="SubmitBtn"
             @click="showRegisterModal(selectedTournament)"
-            :disabled="selectedTournament?.status === 'ended' || selectedTournament?.registeredPlayers >= selectedTournament?.maxPlayers"
+            :disabled="!selectedTournament || selectedTournament.status === 'ended' || selectedTournament.registeredPlayers >= selectedTournament.maxPlayers"
           >
             立即报名
           </button>
@@ -951,10 +951,10 @@ export default {
       }
 
       alert('报名成功！请等待审核，审核通过后会有短信通知您。')
-      
+
       if (this.selectedTournament) {
         this.selectedTournament.registeredPlayers++
-        
+
         const exists = this.myActivities.some(a => a.id === this.selectedTournament.id)
         if (!exists) {
           this.myActivities.push({
@@ -977,7 +977,7 @@ export default {
     claimTaskReward (task) {
       if (task.status === 'completed') {
         task.status = 'claimed'
-        
+
         task.rewards.forEach(reward => {
           if (reward.type === 'cash') {
             const match = reward.value.match(/¥\s*(\d+(\.\d+)?)/)
