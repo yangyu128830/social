@@ -7,6 +7,10 @@ import SocialPost from '@/SocialPost'
 import LoginRegister from '@/LoginRegister'
 import GameZone from '@/GameZone'
 import GameZoneDetail from '@/GameZoneDetail'
+import StrategyCenter from '@/StrategyCenter'
+import StrategyTopicDetail from '@/StrategyTopicDetail'
+import CommunityActivities from '@/CommunityActivities'
+import UserProfile from '@/UserProfile'
 
 Vue.use(Router)
 
@@ -93,6 +97,42 @@ export default new Router({
       component: GameZoneDetail,
       meta: {
         title: '游戏详情',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/strategy-center',
+      name: 'StrategyCenter',
+      component: StrategyCenter,
+      meta: {
+        title: '攻略中心',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/strategy-topic/:topicId',
+      name: 'StrategyTopicDetail',
+      component: StrategyTopicDetail,
+      meta: {
+        title: '攻略详情',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/community-activities',
+      name: 'CommunityActivities',
+      component: CommunityActivities,
+      meta: {
+        title: '社区活动',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/user-profile',
+      name: 'UserProfile',
+      component: UserProfile,
+      meta: {
+        title: '用户资料',
         keepAlive: false
       }
     }

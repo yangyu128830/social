@@ -319,7 +319,7 @@
             <h4 class="ModuleTitle">我的活动</h4>
           </div>
           <div class="MyActivitiesList">
-            <div class="MyActivityItem" v-for="activity in myActivities" :key="activity.id">
+            <div class="MyActivityItem" v-for="activity in myActivities" :key="activity.id" @click="showMyActivityDetail(activity)">
               <div class="ActivityIcon" :class="activity.type"></div>
               <div class="ActivityInfo">
                 <span class="ActivityName">{{ activity.name }}</span>
@@ -575,6 +575,203 @@
         </div>
       </div>
     </div>
+
+    <div class="MyActivityModal" v-if="isShowMyActivityModal">
+      <div class="ModalOverlay" @click="hideMyActivityModal"></div>
+      <div class="ModalContent LargeModal">
+        <div class="ModalHeader">
+          <h3 class="ModalTitle">我的活动详情</h3>
+          <button class="ModalClose" @click="hideMyActivityModal"></button>
+        </div>
+        <div class="ModalBody">
+          <div class="ActivityInfoBox" v-if="selectedMyActivity">
+            <img class="ActivityCover" :src="selectedMyActivityTournament.cover" :alt="selectedMyActivityTournament.name" />
+            <div class="ActivityInfo">
+              <h4 class="ActivityName">{{ selectedMyActivityTournament.name }}</h4>
+              <p class="ActivityGame">{{ selectedMyActivityTournament.game }}</p>
+              <p class="ActivityTime">{{ selectedMyActivityTournament.startDate }} - {{ selectedMyActivityTournament.endDate }}</p>
+              <span class="DetailStatus" :class="selectedMyActivityTournament.status">
+                {{ getStatusText(selectedMyActivityTournament.status) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="TabSection">
+            <div class="TabButtons">
+              <button
+                class="TabBtn"
+                :class="{ active: myActivityTab === 'basic' }"
+                @click="myActivityTab = 'basic'"
+              >
+                基础信息
+              </button>
+              <button
+                class="TabBtn"
+                :class="{ active: myActivityTab === 'registration' }"
+                @click="myActivityTab = 'registration'"
+              >
+                报名信息
+              </button>
+            </div>
+
+            <div class="TabContent" v-if="myActivityTab === 'basic'">
+              <div class="BasicInfoSection">
+                <h4 class="SectionTitle">活动介绍</h4>
+                <p class="ContentText">{{ selectedMyActivityTournament.description }}</p>
+              </div>
+
+              <div class="BasicInfoSection">
+                <h4 class="SectionTitle">比赛规则</h4>
+                <ul class="RuleList">
+                  <li>参赛选手需使用自己的游戏账号进行比赛</li>
+                  <li>比赛采用单败淘汰赛制，每局比赛为BO3</li>
+                  <li>参赛选手需在比赛开始前30分钟进入指定比赛房间</li>
+                  <li>禁止使用任何外挂或作弊软件，一经查实取消参赛资格</li>
+                  <li>比赛过程中如遇网络问题，请及时联系裁判</li>
+                  <li>最终解释权归活动主办方所有</li>
+                </ul>
+              </div>
+
+              <div class="BasicInfoSection">
+                <h4 class="SectionTitle">奖励设置</h4>
+                <div class="PrizeList">
+                  <div class="PrizeItem">
+                    <span class="PrizeRank">冠军</span>
+                    <span class="PrizeReward">¥ 10,000 现金 + 限定皮肤</span>
+                  </div>
+                  <div class="PrizeItem">
+                    <span class="PrizeRank">亚军</span>
+                    <span class="PrizeReward">¥ 5,000 现金 + 史诗皮肤</span>
+                  </div>
+                  <div class="PrizeItem">
+                    <span class="PrizeRank">季军</span>
+                    <span class="PrizeReward">¥ 2,000 现金 + 稀有皮肤</span>
+                  </div>
+                  <div class="PrizeItem">
+                    <span class="PrizeRank">参与奖</span>
+                    <span class="PrizeReward">游戏道具礼包</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="TabContent" v-if="myActivityTab === 'registration'">
+              <div class="RegisterForm">
+                <h4 class="FormTitle">报名信息
+                  <span class="EditHint" v-if="!isEditingRegistration" @click="startEditRegistration">（点击修改）</span>
+                  <span class="EditHint editing" v-else>（编辑中）</span>
+                </h4>
+
+                <div class="FormItem">
+                  <label class="FormLabel">真实姓名 <span class="Required">*</span></label>
+                  <input
+                    type="text"
+                    class="FormInput"
+                    v-model="myRegistrationForm.realName"
+                    placeholder="请输入真实姓名"
+                    :disabled="!isEditingRegistration"
+                  />
+                </div>
+
+                <div class="FormItem">
+                  <label class="FormLabel">联系电话 <span class="Required">*</span></label>
+                  <input
+                    type="tel"
+                    class="FormInput"
+                    v-model="myRegistrationForm.phone"
+                    placeholder="请输入联系电话"
+                    maxlength="11"
+                    :disabled="!isEditingRegistration"
+                  />
+                </div>
+
+                <div class="FormItem">
+                  <label class="FormLabel">游戏ID/昵称 <span class="Required">*</span></label>
+                  <input
+                    type="text"
+                    class="FormInput"
+                    v-model="myRegistrationForm.gameId"
+                    placeholder="请输入游戏内ID或昵称"
+                    :disabled="!isEditingRegistration"
+                  />
+                </div>
+
+                <div class="FormItem">
+                  <label class="FormLabel">所在大区 <span class="Required">*</span></label>
+                  <select class="FormSelect" v-model="myRegistrationForm.server" :disabled="!isEditingRegistration">
+                    <option value="">请选择所在大区</option>
+                    <option value="q1">QQ一区</option>
+                    <option value="q2">QQ二区</option>
+                    <option value="w1">微信一区</option>
+                    <option value="w2">微信二区</option>
+                    <option value="other">其他</option>
+                  </select>
+                </div>
+
+                <div class="FormItem">
+                  <label class="FormLabel">队伍名称</label>
+                  <input
+                    type="text"
+                    class="FormInput"
+                    v-model="myRegistrationForm.teamName"
+                    placeholder="如有队伍请填写队伍名称（选填）"
+                    :disabled="!isEditingRegistration"
+                  />
+                </div>
+
+                <div class="FormItem">
+                  <label class="FormLabel">备注信息</label>
+                  <textarea
+                    class="FormTextarea"
+                    v-model="myRegistrationForm.remarks"
+                    placeholder="其他需要说明的信息（选填）"
+                    rows="3"
+                    :disabled="!isEditingRegistration"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ModalFooter">
+          <button class="CancelBtn" @click="hideMyActivityModal" v-if="!isEditingRegistration">关闭</button>
+          <button class="CancelBtn" @click="cancelEditRegistration" v-else>取消</button>
+          <button
+            class="SubmitBtn"
+            @click="saveRegistrationChanges"
+            v-if="isEditingRegistration"
+            :disabled="!canSaveRegistration"
+          >
+            保存修改
+          </button>
+          <button
+            class="SubmitBtn DangerBtn"
+            @click="showCancelConfirm"
+            v-if="myActivityTab === 'registration' && !isEditingRegistration && selectedMyActivityTournament.status !== 'ended'"
+          >
+            取消报名
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ConfirmModal" v-if="isShowCancelConfirm">
+      <div class="ModalOverlay" @click="hideCancelConfirm"></div>
+      <div class="ModalContent SmallModal">
+        <div class="ModalHeader">
+          <h3 class="ModalTitle">确认取消报名</h3>
+          <button class="ModalClose" @click="hideCancelConfirm"></button>
+        </div>
+        <div class="ModalBody">
+          <p class="ConfirmText">确定要取消报名"{{ selectedMyActivityTournament.name }}"吗？</p>
+          <p class="ConfirmHint">取消后将无法恢复，您需要重新报名才能参与活动。</p>
+        </div>
+        <div class="ModalFooter">
+          <button class="CancelBtn" @click="hideCancelConfirm">再想想</button>
+          <button class="SubmitBtn DangerBtn" @click="confirmCancelRegistration">确定取消</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -590,7 +787,12 @@ export default {
       newReviewContent: '',
       isShowRegisterModal: false,
       isShowDetailModal: false,
+      isShowMyActivityModal: false,
+      isShowCancelConfirm: false,
       selectedTournament: null,
+      selectedMyActivity: null,
+      myActivityTab: 'basic',
+      isEditingRegistration: false,
       registerForm: {
         realName: '',
         phone: '',
@@ -834,18 +1036,44 @@ export default {
       ],
       myActivities: [
         {
-          id: 1,
+          id: 2,
           name: '王者荣耀S37赛季排位赛',
           type: 'tournament',
           status: 'ongoing'
         },
         {
-          id: 2,
+          id: 5,
           name: '王者荣耀5v5水友赛',
           type: 'tournament',
           status: 'ongoing'
         }
       ],
+      myRegistrations: {
+        2: {
+          realName: '张三',
+          phone: '13800138001',
+          gameId: '王者大神001',
+          server: 'q1',
+          teamName: '无敌战队',
+          remarks: '希望能和大家一起愉快比赛'
+        },
+        5: {
+          realName: '张三',
+          phone: '13800138001',
+          gameId: '王者大神001',
+          server: 'q1',
+          teamName: '',
+          remarks: ''
+        }
+      },
+      myRegistrationForm: {
+        realName: '',
+        phone: '',
+        gameId: '',
+        server: '',
+        teamName: '',
+        remarks: ''
+      },
       myRewards: {
         cash: 25.5,
         coins: 15680,
@@ -855,6 +1083,18 @@ export default {
     }
   },
   computed: {
+    selectedMyActivityTournament () {
+      if (!this.selectedMyActivity) return {}
+      return this.tournaments.find(t => t.id === this.selectedMyActivity.id) || {}
+    },
+    canSaveRegistration () {
+      return (
+        this.myRegistrationForm.realName.trim() &&
+        this.myRegistrationForm.phone.trim() &&
+        this.myRegistrationForm.gameId.trim() &&
+        this.myRegistrationForm.server
+      )
+    },
     filteredTournaments () {
       if (this.selectedGameFilter === 'all') {
         return this.tournaments
@@ -1049,6 +1289,109 @@ export default {
       review.replyContent = ''
 
       alert('回复成功！')
+    },
+    showMyActivityDetail (activity) {
+      this.selectedMyActivity = activity
+      this.myActivityTab = 'basic'
+      this.isEditingRegistration = false
+
+      const registration = this.myRegistrations[activity.id]
+      if (registration) {
+        this.myRegistrationForm = {
+          realName: registration.realName,
+          phone: registration.phone,
+          gameId: registration.gameId,
+          server: registration.server,
+          teamName: registration.teamName || '',
+          remarks: registration.remarks || ''
+        }
+      } else {
+        this.myRegistrationForm = {
+          realName: '',
+          phone: '',
+          gameId: '',
+          server: '',
+          teamName: '',
+          remarks: ''
+        }
+      }
+
+      this.isShowMyActivityModal = true
+    },
+    hideMyActivityModal () {
+      this.isShowMyActivityModal = false
+      this.isEditingRegistration = false
+      this.selectedMyActivity = null
+    },
+    startEditRegistration () {
+      this.isEditingRegistration = true
+    },
+    cancelEditRegistration () {
+      if (this.selectedMyActivity) {
+        const registration = this.myRegistrations[this.selectedMyActivity.id]
+        if (registration) {
+          this.myRegistrationForm = {
+            realName: registration.realName,
+            phone: registration.phone,
+            gameId: registration.gameId,
+            server: registration.server,
+            teamName: registration.teamName || '',
+            remarks: registration.remarks || ''
+          }
+        }
+      }
+      this.isEditingRegistration = false
+    },
+    saveRegistrationChanges () {
+      if (!this.canSaveRegistration) {
+        alert('请填写完整的报名信息')
+        return
+      }
+
+      const phoneRegex = /^1[3-9]\d{9}$/
+      if (!phoneRegex.test(this.myRegistrationForm.phone)) {
+        alert('请输入正确的手机号码')
+        return
+      }
+
+      if (this.selectedMyActivity) {
+        this.myRegistrations[this.selectedMyActivity.id] = {
+          realName: this.myRegistrationForm.realName,
+          phone: this.myRegistrationForm.phone,
+          gameId: this.myRegistrationForm.gameId,
+          server: this.myRegistrationForm.server,
+          teamName: this.myRegistrationForm.teamName,
+          remarks: this.myRegistrationForm.remarks
+        }
+      }
+
+      this.isEditingRegistration = false
+      alert('报名信息修改成功！')
+    },
+    showCancelConfirm () {
+      this.isShowCancelConfirm = true
+    },
+    hideCancelConfirm () {
+      this.isShowCancelConfirm = false
+    },
+    confirmCancelRegistration () {
+      if (this.selectedMyActivity) {
+        delete this.myRegistrations[this.selectedMyActivity.id]
+
+        const index = this.myActivities.findIndex(a => a.id === this.selectedMyActivity.id)
+        if (index !== -1) {
+          this.myActivities.splice(index, 1)
+        }
+
+        const tournament = this.tournaments.find(t => t.id === this.selectedMyActivity.id)
+        if (tournament && tournament.registeredPlayers > 0) {
+          tournament.registeredPlayers--
+        }
+      }
+
+      this.hideCancelConfirm()
+      this.hideMyActivityModal()
+      alert('已成功取消报名！')
     }
   },
   mounted () {
@@ -2511,5 +2854,121 @@ export default {
   background: #fff;
   border-radius: 4px;
   margin-bottom: 16px;
+}
+
+.MyActivityItem {
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.MyActivityItem:hover {
+  background: #fafbfc;
+}
+
+.MyActivityModal,
+.ConfirmModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ModalContent.SmallModal {
+  width: 420px;
+}
+
+.TabSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.TabButtons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef0f1;
+}
+
+.TabButtons .TabBtn {
+  padding: 8px 24px;
+  background: #f5f6f8;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.TabButtons .TabBtn:hover {
+  background: #eef0f1;
+  color: #404040;
+}
+
+.TabButtons .TabBtn.active {
+  background: #00aaff;
+  color: #fff;
+}
+
+.TabContent {
+  min-height: 300px;
+}
+
+.BasicInfoSection {
+  margin-bottom: 24px;
+}
+
+.BasicInfoSection:last-child {
+  margin-bottom: 0;
+}
+
+.FormTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.EditHint {
+  font-size: 12px;
+  color: #00aaff;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.EditHint:hover {
+  text-decoration: underline;
+}
+
+.EditHint.editing {
+  color: #ff9800;
+  cursor: default;
+}
+
+.DangerBtn {
+  background: #ff4c4c !important;
+}
+
+.DangerBtn:hover:not(:disabled) {
+  background: #e64545 !important;
+}
+
+.ConfirmText {
+  font-size: 16px;
+  color: #404040;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.ConfirmHint {
+  font-size: 13px;
+  color: #999;
+  margin: 0;
+  text-align: center;
 }
 </style>
