@@ -1538,6 +1538,69 @@ export default {
           game: '和平精英',
           code: 'HPJY-2024-HJAK-003',
           validity: '2024-09-30'
+        },
+        {
+          id: 4,
+          name: '传说皮肤 - 地狱火',
+          game: '王者荣耀',
+          code: 'WZRY-2024-DYH-004',
+          validity: '2024-11-30'
+        },
+        {
+          id: 5,
+          name: '纠缠之缘 x10',
+          game: '原神',
+          code: 'YS-2024-JCZY-005',
+          validity: '2024-08-31'
+        },
+        {
+          id: 6,
+          name: '枪械皮肤 - 98K梦幻',
+          game: '和平精英',
+          code: 'HPJY-2024-98K-006',
+          validity: '2024-10-31'
+        },
+        {
+          id: 7,
+          name: '史诗皮肤 - 千年之狐',
+          game: '王者荣耀',
+          code: 'WZRY-2024-QNZ-007',
+          validity: '2024-12-15'
+        },
+        {
+          id: 8,
+          name: '摩拉礼包 x50000',
+          game: '原神',
+          code: 'YS-2024-ML-008',
+          validity: '2024-07-31'
+        },
+        {
+          id: 9,
+          name: '头盔皮肤 - 三级头金龙',
+          game: '和平精英',
+          code: 'HPJY-2024-SJT-009',
+          validity: '2024-11-15'
+        },
+        {
+          id: 10,
+          name: '限定皮肤 - 引擎之心',
+          game: '王者荣耀',
+          code: 'WZRY-2024-YQZX-010',
+          validity: '2024-12-20'
+        },
+        {
+          id: 11,
+          name: '经验书大礼包',
+          game: '原神',
+          code: 'YS-2024-JYS-011',
+          validity: '2024-09-15'
+        },
+        {
+          id: 12,
+          name: '背包皮肤 - 黄金大亨',
+          game: '和平精英',
+          code: 'HPJY-2024-BB-012',
+          validity: '2024-12-01'
         }
       ]
     }
