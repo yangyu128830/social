@@ -382,21 +382,21 @@
             <h4 class="ModuleTitle">我的奖励</h4>
           </div>
           <div class="MyRewardsSummary">
-            <div class="RewardSummaryItem">
+            <div class="RewardSummaryItem" @click="showMyRewardsModal">
               <span class="SummaryIcon CashIcon"></span>
               <div class="SummaryInfo">
                 <span class="SummaryLabel">现金红包</span>
                 <span class="SummaryValue">¥ {{ myRewards.cash }}</span>
               </div>
             </div>
-            <div class="RewardSummaryItem">
+            <div class="RewardSummaryItem" @click="showMyRewardsModal">
               <span class="SummaryIcon CoinsIcon"></span>
               <div class="SummaryInfo">
                 <span class="SummaryLabel">游戏金币</span>
                 <span class="SummaryValue">{{ myRewards.coins }} 金币</span>
               </div>
             </div>
-            <div class="RewardSummaryItem">
+            <div class="RewardSummaryItem" @click="showMyRewardsModal">
               <span class="SummaryIcon ItemsIcon"></span>
               <div class="SummaryInfo">
                 <span class="SummaryLabel">游戏装备</span>
@@ -816,6 +816,333 @@
         </div>
       </div>
     </div>
+
+    <div class="MyRewardsModal" v-if="isShowMyRewardsModal">
+      <div class="ModalOverlay" @click="hideMyRewardsModal"></div>
+      <div class="ModalContent LargeModal RewardsModal">
+        <div class="ModalHeader">
+          <h3 class="ModalTitle">我的奖励</h3>
+          <button class="ModalClose" @click="hideMyRewardsModal"></button>
+        </div>
+        <div class="ModalBody RewardsBody">
+          <div class="RewardsHeader">
+            <div class="RewardsSummary">
+              <div class="RewardCard CashCard">
+                <div class="RewardCardIcon CashIconLarge"></div>
+                <div class="RewardCardInfo">
+                  <span class="RewardCardLabel">现金红包</span>
+                  <span class="RewardCardValue">¥ {{ myRewards.cash }}</span>
+                </div>
+              </div>
+              <div class="RewardCard CoinsCard">
+                <div class="RewardCardIcon CoinsIconLarge"></div>
+                <div class="RewardCardInfo">
+                  <span class="RewardCardLabel">游戏金币</span>
+                  <span class="RewardCardValue">{{ myRewards.coins }} 金币</span>
+                </div>
+              </div>
+              <div class="RewardCard ItemsCard">
+                <div class="RewardCardIcon ItemsIconLarge"></div>
+                <div class="RewardCardInfo">
+                  <span class="RewardCardLabel">游戏装备</span>
+                  <span class="RewardCardValue">{{ myRewards.items }} 件</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="RewardsTabs">
+            <button
+              class="RewardsTabBtn"
+              :class="{ active: myRewardsTab === 'cash' }"
+              @click="myRewardsTab = 'cash'"
+            >
+              现金红包
+            </button>
+            <button
+              class="RewardsTabBtn"
+              :class="{ active: myRewardsTab === 'coins' }"
+              @click="myRewardsTab = 'coins'"
+            >
+              游戏金币
+            </button>
+            <button
+              class="RewardsTabBtn"
+              :class="{ active: myRewardsTab === 'items' }"
+              @click="myRewardsTab = 'items'"
+            >
+              游戏装备
+            </button>
+          </div>
+
+          <div class="RewardsContent">
+            <div class="CashSection" v-if="myRewardsTab === 'cash'">
+              <div class="CashActions">
+                <button class="ActionBtn PrimaryBtn" @click="showWithdrawModal">
+                  <span class="BtnIcon WithdrawIcon"></span>
+                  立即提现
+                </button>
+              </div>
+
+              <div class="CashRecords">
+                <h4 class="SectionSubtitle">交易记录</h4>
+                <div class="RecordsList">
+                  <div class="RecordItem" v-for="(record, index) in cashTransactions" :key="index">
+                    <div class="RecordIcon" :class="record.type === 'income' ? 'IncomeIcon' : 'ExpenseIcon'"></div>
+                    <div class="RecordInfo">
+                      <span class="RecordTitle">{{ record.title }}</span>
+                      <span class="RecordTime">{{ record.time }}</span>
+                    </div>
+                    <div class="RecordAmount" :class="record.type === 'income' ? 'income' : 'expense'">
+                      {{ record.type === 'income' ? '+' : '-' }}¥ {{ record.amount }}
+                    </div>
+                  </div>
+                </div>
+                <div class="NoRecords" v-if="cashTransactions.length === 0">
+                  <p>暂无交易记录</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="CoinsSection" v-if="myRewardsTab === 'coins'">
+              <div class="ExchangeInfo">
+                <div class="ExchangeRate">
+                  <span class="RateText">兑换比例：</span>
+                  <span class="RateValue">100 金币 = ¥ 1</span>
+                </div>
+                <div class="CurrentCoins">
+                  <span class="CoinsText">当前金币：</span>
+                  <span class="CoinsValue">{{ myRewards.coins }} 金币</span>
+                  <span class="CoinsEquivalent">（≈ ¥ {{ (myRewards.coins / 100).toFixed(2) }}）</span>
+                </div>
+              </div>
+
+              <div class="ExchangeOptions">
+                <h4 class="SectionSubtitle">选择兑换方式</h4>
+                <div class="ExchangeTypeList">
+                  <div
+                    class="ExchangeTypeItem"
+                    :class="{ selected: exchangeType === 'qcoin' }"
+                    @click="exchangeType = 'qcoin'"
+                  >
+                    <div class="ExchangeTypeIcon QCoinIcon"></div>
+                    <div class="ExchangeTypeInfo">
+                      <span class="ExchangeTypeName">Q币</span>
+                      <span class="ExchangeTypeDesc">100金币 = 1Q币</span>
+                    </div>
+                    <div class="ExchangeTypeCheck" :class="{ checked: exchangeType === 'qcoin' }"></div>
+                  </div>
+                  <div
+                    class="ExchangeTypeItem"
+                    :class="{ selected: exchangeType === 'cash' }"
+                    @click="exchangeType = 'cash'"
+                  >
+                    <div class="ExchangeTypeIcon CashExchangeIcon"></div>
+                    <div class="ExchangeTypeInfo">
+                      <span class="ExchangeTypeName">现金红包</span>
+                      <span class="ExchangeTypeDesc">100金币 = ¥1</span>
+                    </div>
+                    <div class="ExchangeTypeCheck" :class="{ checked: exchangeType === 'cash' }"></div>
+                  </div>
+                </div>
+
+                <div class="ExchangeAmount">
+                  <h4 class="SectionSubtitle">兑换数量</h4>
+                  <div class="AmountInputWrapper">
+                    <input
+                      type="number"
+                      class="AmountInput"
+                      v-model.number="exchangeAmount"
+                      placeholder="请输入金币数量"
+                      min="100"
+                      :max="myRewards.coins"
+                    />
+                    <span class="AmountUnit">金币</span>
+                  </div>
+                  <div class="QuickAmounts">
+                    <button
+                      class="QuickAmountBtn"
+                      @click="exchangeAmount = Math.min(100, myRewards.coins)"
+                    >100</button>
+                    <button
+                      class="QuickAmountBtn"
+                      @click="exchangeAmount = Math.min(500, myRewards.coins)"
+                    >500</button>
+                    <button
+                      class="QuickAmountBtn"
+                      @click="exchangeAmount = Math.min(1000, myRewards.coins)"
+                    >1000</button>
+                    <button
+                      class="QuickAmountBtn"
+                      @click="exchangeAmount = myRewards.coins"
+                    >全部</button>
+                  </div>
+                  <div class="ExchangePreview" v-if="exchangeAmount > 0">
+                    <span class="PreviewLabel">预计获得：</span>
+                    <span class="PreviewValue">
+                      {{ exchangeType === 'qcoin' ? (exchangeAmount / 100).toFixed(0) + ' Q币' : '¥ ' + (exchangeAmount / 100).toFixed(2) }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="ExchangeActions">
+                  <button
+                    class="ActionBtn PrimaryBtn ExchangeBtn"
+                    @click="submitExchange"
+                    :disabled="!canExchange"
+                  >
+                    确认兑换
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ItemsSection" v-if="myRewardsTab === 'items'">
+              <div class="ItemsHeader">
+                <h4 class="SectionSubtitle">装备兑换码</h4>
+                <span class="ItemsCount">共 {{ equipmentCodes.length }} 个兑换码</span>
+              </div>
+              <div class="ItemsList">
+                <div class="ItemCard" v-for="(item, index) in equipmentCodes" :key="index">
+                  <div class="ItemIcon" :class="'Item-' + item.game.replace(/\s/g, '')"></div>
+                  <div class="ItemInfo">
+                    <h5 class="ItemName">{{ item.name }}</h5>
+                    <p class="ItemGame">{{ item.game }}</p>
+                    <p class="ItemValidity">有效期至：{{ item.validity }}</p>
+                  </div>
+                  <div class="ItemCode">
+                    <span class="CodeLabel">兑换码</span>
+                    <div class="CodeValueWrapper">
+                      <input type="text" class="CodeValue" :value="item.code" readonly />
+                      <button class="CopyBtn" @click="copyCode(item.code)">复制</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="NoItems" v-if="equipmentCodes.length === 0">
+                <div class="NoItemsIcon"></div>
+                <p>暂无装备兑换码</p>
+                <p class="HintText">参与活动赢取游戏装备奖励！</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="WithdrawModal" v-if="isShowWithdrawModal">
+      <div class="ModalOverlay" @click="hideWithdrawModal"></div>
+      <div class="ModalContent WithdrawModalContent">
+        <div class="ModalHeader">
+          <h3 class="ModalTitle">提现</h3>
+          <button class="ModalClose" @click="hideWithdrawModal"></button>
+        </div>
+        <div class="ModalBody">
+          <div class="WithdrawInfo">
+            <div class="WithdrawBalance">
+              <span class="BalanceLabel">可提现金额</span>
+              <span class="BalanceValue">¥ {{ myRewards.cash }}</span>
+            </div>
+            <div class="WithdrawTip">
+              <span class="TipIcon"></span>
+              <span class="TipText">最低提现金额 ¥1，提现后24小时内到账</span>
+            </div>
+          </div>
+
+          <div class="WithdrawForm">
+            <div class="FormItem">
+              <label class="FormLabel">提现方式</label>
+              <div class="WithdrawMethodList">
+                <div
+                  class="WithdrawMethodItem"
+                  :class="{ selected: withdrawMethod === 'alipay' }"
+                  @click="withdrawMethod = 'alipay'"
+                >
+                  <div class="MethodIcon AlipayIcon"></div>
+                  <span class="MethodName">支付宝</span>
+                  <div class="MethodCheck" :class="{ checked: withdrawMethod === 'alipay' }"></div>
+                </div>
+                <div
+                  class="WithdrawMethodItem"
+                  :class="{ selected: withdrawMethod === 'wechat' }"
+                  @click="withdrawMethod = 'wechat'"
+                >
+                  <div class="MethodIcon WechatIcon"></div>
+                  <span class="MethodName">微信支付</span>
+                  <div class="MethodCheck" :class="{ checked: withdrawMethod === 'wechat' }"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="FormItem">
+              <label class="FormLabel">提现金额</label>
+              <div class="AmountInputWrapper WithdrawAmountWrapper">
+                <span class="CurrencySymbol">¥</span>
+                <input
+                  type="number"
+                  class="AmountInput"
+                  v-model.number="withdrawAmount"
+                  placeholder="0.00"
+                  min="1"
+                  :max="myRewards.cash"
+                  step="0.01"
+                />
+              </div>
+              <div class="QuickWithdrawAmounts">
+                <button
+                  class="QuickAmountBtn"
+                  @click="withdrawAmount = Math.min(10, myRewards.cash)"
+                >¥10</button>
+                <button
+                  class="QuickAmountBtn"
+                  @click="withdrawAmount = Math.min(50, myRewards.cash)"
+                >¥50</button>
+                <button
+                  class="QuickAmountBtn"
+                  @click="withdrawAmount = Math.min(100, myRewards.cash)"
+                >¥100</button>
+                <button
+                  class="QuickAmountBtn"
+                  @click="withdrawAmount = myRewards.cash"
+                >全部</button>
+              </div>
+            </div>
+
+            <div class="FormItem">
+              <label class="FormLabel">
+                {{ withdrawMethod === 'alipay' ? '支付宝账号' : '微信号' }}
+              </label>
+              <input
+                type="text"
+                class="FormInput"
+                v-model="withdrawAccount"
+                :placeholder="withdrawMethod === 'alipay' ? '请输入支付宝账号' : '请输入微信号'"
+              />
+            </div>
+
+            <div class="FormItem">
+              <label class="FormLabel">真实姓名</label>
+              <input
+                type="text"
+                class="FormInput"
+                v-model="withdrawRealName"
+                placeholder="请输入真实姓名"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="ModalFooter">
+          <button class="CancelBtn" @click="hideWithdrawModal">取消</button>
+          <button
+            class="SubmitBtn"
+            @click="submitWithdraw"
+            :disabled="!canWithdraw"
+          >
+            确认提现
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -1157,10 +1484,80 @@ export default {
         coins: 15680,
         items: 12
       },
-      hotActivities: []
+      hotActivities: [],
+      isShowMyRewardsModal: false,
+      isShowWithdrawModal: false,
+      myRewardsTab: 'cash',
+      exchangeType: 'qcoin',
+      exchangeAmount: 0,
+      withdrawMethod: 'alipay',
+      withdrawAmount: 0,
+      withdrawAccount: '',
+      withdrawRealName: '',
+      cashTransactions: [
+        {
+          id: 1,
+          type: 'income',
+          title: '参与游戏比赛奖励',
+          amount: 10.0,
+          time: '2024-02-20 14:30'
+        },
+        {
+          id: 2,
+          type: 'income',
+          title: '完成任务奖励',
+          amount: 15.5,
+          time: '2024-02-18 10:15'
+        },
+        {
+          id: 3,
+          type: 'expense',
+          title: '提现到支付宝',
+          amount: 5.0,
+          time: '2024-02-15 16:45'
+        }
+      ],
+      equipmentCodes: [
+        {
+          id: 1,
+          name: '限定皮肤 - 末日机甲',
+          game: '王者荣耀',
+          code: 'WZRY-2024-MDJJ-001',
+          validity: '2024-12-31'
+        },
+        {
+          id: 2,
+          name: '原石礼包 x1000',
+          game: '原神',
+          code: 'YS-2024-YSLL-002',
+          validity: '2024-06-30'
+        },
+        {
+          id: 3,
+          name: '武器皮肤 - 黄金AK',
+          game: '和平精英',
+          code: 'HPJY-2024-HJAK-003',
+          validity: '2024-09-30'
+        }
+      ]
     }
   },
   computed: {
+    canExchange () {
+      return (
+        this.exchangeAmount >= 100 &&
+        this.exchangeAmount <= this.myRewards.coins &&
+        this.exchangeAmount % 100 === 0
+      )
+    },
+    canWithdraw () {
+      return (
+        this.withdrawAmount >= 1 &&
+        this.withdrawAmount <= this.myRewards.cash &&
+        this.withdrawAccount.trim() &&
+        this.withdrawRealName.trim()
+      )
+    },
     selectedMyActivityTournament () {
       if (!this.selectedMyActivity) return {}
       return this.tournaments.find(t => t.id === this.selectedMyActivity.id) || {}
@@ -1509,6 +1906,91 @@ export default {
           this.viewTournamentDetail(tournament)
         }
       }
+    },
+    showMyRewardsModal () {
+      this.myRewardsTab = 'cash'
+      this.isShowMyRewardsModal = true
+    },
+    hideMyRewardsModal () {
+      this.isShowMyRewardsModal = false
+      this.exchangeType = 'qcoin'
+      this.exchangeAmount = 0
+    },
+    showWithdrawModal () {
+      this.withdrawAmount = 0
+      this.withdrawAccount = ''
+      this.withdrawRealName = ''
+      this.withdrawMethod = 'alipay'
+      this.isShowWithdrawModal = true
+    },
+    hideWithdrawModal () {
+      this.isShowWithdrawModal = false
+    },
+    submitExchange () {
+      if (!this.canExchange) {
+        alert('请输入有效的兑换数量（必须是100的倍数）')
+        return
+      }
+
+      const exchangeValue = this.exchangeAmount / 100
+
+      if (this.exchangeType === 'cash') {
+        this.myRewards.cash += exchangeValue
+        this.cashTransactions.unshift({
+          id: this.cashTransactions.length + 1,
+          type: 'income',
+          title: '金币兑换现金红包',
+          amount: exchangeValue,
+          time: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString().substring(0, 5)
+        })
+        alert(`兑换成功！获得 ¥${exchangeValue.toFixed(2)} 现金红包`)
+      } else {
+        alert(`兑换成功！获得 ${exchangeValue} Q币`)
+      }
+
+      this.myRewards.coins -= this.exchangeAmount
+      this.exchangeAmount = 0
+    },
+    submitWithdraw () {
+      if (!this.canWithdraw) {
+        alert('请填写完整的提现信息')
+        return
+      }
+
+      if (this.withdrawAmount < 1) {
+        alert('最低提现金额为 ¥1')
+        return
+      }
+
+      if (this.withdrawAmount > this.myRewards.cash) {
+        alert('提现金额不能超过可提现金额')
+        return
+      }
+
+      this.myRewards.cash -= this.withdrawAmount
+      this.cashTransactions.unshift({
+        id: this.cashTransactions.length + 1,
+        type: 'expense',
+        title: `提现到${this.withdrawMethod === 'alipay' ? '支付宝' : '微信'}`,
+        amount: this.withdrawAmount,
+        time: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString().substring(0, 5)
+      })
+
+      this.hideWithdrawModal()
+      alert(`提现申请已提交！¥${this.withdrawAmount.toFixed(2)} 将在24小时内到账`)
+    },
+    copyCode (code) {
+      const input = document.createElement('input')
+      input.value = code
+      document.body.appendChild(input)
+      input.select()
+      try {
+        document.execCommand('copy')
+        alert('兑换码已复制到剪贴板')
+      } catch (err) {
+        alert('复制失败，请手动复制：' + code)
+      }
+      document.body.removeChild(input)
     }
   },
   mounted () {
@@ -3280,5 +3762,808 @@ export default {
   color: #999;
   margin: 0;
   text-align: center;
+}
+
+.MyRewardsModal,
+.WithdrawModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.RewardsModal {
+  max-height: 85vh;
+}
+
+.RewardsBody {
+  padding: 0;
+  max-height: calc(85vh - 120px);
+}
+
+.RewardsHeader {
+  padding: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.RewardsSummary {
+  display: flex;
+  gap: 20px;
+}
+
+.RewardCard {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.RewardCardIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.CashIconLarge {
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.CashIconLarge::after {
+  content: '¥';
+}
+
+.CoinsIconLarge {
+  background: linear-gradient(135deg, #ffc107, #ffd54f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.CoinsIconLarge::after {
+  content: '币';
+}
+
+.ItemsIconLarge {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.ItemsIconLarge::after {
+  content: '装';
+}
+
+.RewardCardInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.RewardCardLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.RewardCardValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.RewardsTabs {
+  display: flex;
+  border-bottom: 1px solid #eef0f1;
+  padding: 0 24px;
+}
+
+.RewardsTabBtn {
+  padding: 16px 24px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-bottom: 2px solid transparent;
+}
+
+.RewardsTabBtn:hover {
+  color: #00aaff;
+}
+
+.RewardsTabBtn.active {
+  color: #00aaff;
+  border-bottom-color: #00aaff;
+  font-weight: 600;
+}
+
+.RewardsContent {
+  padding: 24px;
+}
+
+.SectionSubtitle {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  color: #404040;
+  font-weight: 600;
+}
+
+.CashActions {
+  margin-bottom: 24px;
+}
+
+.PrimaryBtn {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #00aaff, #00ccff);
+  border: none;
+  color: #fff;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.PrimaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 170, 255, 0.4);
+}
+
+.BtnIcon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.WithdrawIcon {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E");
+}
+
+.CashRecords {
+  border-top: 1px solid #eef0f1;
+  padding-top: 20px;
+}
+
+.RecordsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.RecordItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fafbfc;
+  border-radius: 8px;
+}
+
+.RecordIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.IncomeIcon {
+  background: #e8f5e9;
+}
+
+.IncomeIcon::after {
+  content: '+';
+  font-size: 20px;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.ExpenseIcon {
+  background: #ffebee;
+}
+
+.ExpenseIcon::after {
+  content: '-';
+  font-size: 20px;
+  color: #f44336;
+  font-weight: bold;
+}
+
+.RecordInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.RecordTitle {
+  font-size: 14px;
+  color: #404040;
+  font-weight: 500;
+}
+
+.RecordTime {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.RecordAmount {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.RecordAmount.income {
+  color: #4caf50;
+}
+
+.RecordAmount.expense {
+  color: #f44336;
+}
+
+.NoRecords,
+.NoItems {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.NoItemsIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%23ddd' stroke-width='1'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='9' y1='9' x2='15' y2='9'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+}
+
+.NoItems .HintText {
+  font-size: 12px;
+  color: #00aaff;
+  margin-top: 8px;
+}
+
+.ExchangeInfo {
+  padding: 16px;
+  background: linear-gradient(135deg, #fff8e1, #ffecb3);
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.ExchangeRate,
+.CurrentCoins {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.CurrentCoins {
+  margin-bottom: 0;
+}
+
+.RateText,
+.CoinsText {
+  font-size: 14px;
+  color: #666;
+}
+
+.RateValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff9800;
+}
+
+.CoinsValue {
+  font-size: 18px;
+  font-weight: 600;
+  color: #404040;
+}
+
+.CoinsEquivalent {
+  font-size: 13px;
+  color: #999;
+}
+
+.ExchangeTypeList {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ExchangeTypeItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid #eef0f1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.ExchangeTypeItem:hover {
+  border-color: #00aaff;
+}
+
+.ExchangeTypeItem.selected {
+  border-color: #00aaff;
+  background: #e3f2fd;
+}
+
+.ExchangeTypeIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.QCoinIcon {
+  background: linear-gradient(135deg, #2196f3, #64b5f6);
+  color: #fff;
+}
+
+.QCoinIcon::after {
+  content: 'Q';
+}
+
+.CashExchangeIcon {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+  color: #fff;
+}
+
+.CashExchangeIcon::after {
+  content: '¥';
+}
+
+.ExchangeTypeInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ExchangeTypeName {
+  font-size: 15px;
+  color: #404040;
+  font-weight: 600;
+}
+
+.ExchangeTypeDesc {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.ExchangeTypeCheck {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.ExchangeTypeCheck.checked {
+  background: #00aaff;
+  border-color: #00aaff;
+  position: relative;
+}
+
+.ExchangeTypeCheck.checked::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  width: 6px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.ExchangeAmount {
+  border-top: 1px solid #eef0f1;
+  padding-top: 20px;
+}
+
+.AmountInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.AmountInput {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #e6e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #404040;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.AmountInput:focus {
+  border-color: #00aaff;
+}
+
+.AmountUnit {
+  font-size: 14px;
+  color: #666;
+  padding-right: 8px;
+}
+
+.QuickAmounts,
+.QuickWithdrawAmounts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.QuickAmountBtn {
+  padding: 8px 20px;
+  background: #f5f6f8;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.QuickAmountBtn:hover {
+  background: #eef0f1;
+  color: #404040;
+}
+
+.ExchangePreview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #e8f5e9;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.PreviewLabel {
+  font-size: 14px;
+  color: #666;
+}
+
+.PreviewValue {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4caf50;
+}
+
+.ExchangeActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ExchangeBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ItemsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ItemsCount {
+  font-size: 13px;
+  color: #999;
+}
+
+.ItemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ItemCard {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: #fafbfc;
+  border-radius: 8px;
+  gap: 16px;
+}
+
+.ItemIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.Item-王者荣耀 {
+  background: linear-gradient(135deg, #ff6b6b, #ffa502);
+}
+
+.Item-原神 {
+  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+}
+
+.Item-和平精英 {
+  background: linear-gradient(135deg, #00b894, #55efc4);
+}
+
+.ItemInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ItemName {
+  margin: 0;
+  font-size: 15px;
+  color: #404040;
+  font-weight: 600;
+}
+
+.ItemGame {
+  margin: 0;
+  font-size: 13px;
+  color: #00aaff;
+}
+
+.ItemValidity {
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+}
+
+.ItemCode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.CodeLabel {
+  font-size: 12px;
+  color: #999;
+}
+
+.CodeValueWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.CodeValue {
+  width: 180px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e6e7eb;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #404040;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.CopyBtn {
+  padding: 10px 16px;
+  background: #00aaff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.CopyBtn:hover {
+  background: #0099e5;
+}
+
+.WithdrawModalContent {
+  width: 480px;
+}
+
+.WithdrawInfo {
+  padding: 16px;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.WithdrawBalance {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.BalanceLabel {
+  font-size: 14px;
+  color: #666;
+}
+
+.BalanceValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4caf50;
+}
+
+.WithdrawTip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+}
+
+.TipIcon {
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff9800' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E") no-repeat center;
+}
+
+.TipText {
+  font-size: 12px;
+  color: #ff9800;
+}
+
+.WithdrawMethodList {
+  display: flex;
+  gap: 16px;
+}
+
+.WithdrawMethodItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid #eef0f1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.WithdrawMethodItem:hover {
+  border-color: #00aaff;
+}
+
+.WithdrawMethodItem.selected {
+  border-color: #00aaff;
+  background: #e3f2fd;
+}
+
+.MethodIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.AlipayIcon {
+  background: linear-gradient(135deg, #1677ff, #4096ff);
+  color: #fff;
+}
+
+.AlipayIcon::after {
+  content: '支';
+}
+
+.WechatIcon {
+  background: linear-gradient(135deg, #07c160, #22c55e);
+  color: #fff;
+}
+
+.WechatIcon::after {
+  content: '微';
+}
+
+.MethodName {
+  font-size: 14px;
+  color: #404040;
+  font-weight: 500;
+}
+
+.MethodCheck {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  margin-left: auto;
+  transition: all 0.3s;
+}
+
+.MethodCheck.checked {
+  background: #00aaff;
+  border-color: #00aaff;
+  position: relative;
+}
+
+.MethodCheck.checked::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 5px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.WithdrawAmountWrapper {
+  position: relative;
+}
+
+.CurrencySymbol {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  font-weight: 600;
+  color: #404040;
+}
+
+.WithdrawAmountWrapper .AmountInput {
+  padding-left: 36px;
+}
+
+.RewardSummaryItem {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.RewardSummaryItem:hover {
+  background: #f5f6f8;
 }
 </style>
