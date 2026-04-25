@@ -11,6 +11,7 @@ import GameTopicDetail from '@/GameTopicDetail'
 import UserProfile from '@/UserProfile'
 import StrategyCenter from '@/StrategyCenter'
 import StrategyTopicDetail from '@/StrategyTopicDetail'
+import CommunityActivities from '@/CommunityActivities'
 
 Vue.use(Router)
 
@@ -133,6 +134,15 @@ export default new Router({
       component: StrategyTopicDetail,
       meta: {
         title: '攻略话题详情',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/community-activities',
+      name: 'CommunityActivities',
+      component: CommunityActivities,
+      meta: {
+        title: '社区活动中心',
         keepAlive: false
       }
     }
