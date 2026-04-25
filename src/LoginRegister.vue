@@ -169,11 +169,21 @@ export default {
       document.getElementById('pdLogin').value = 'true'
       this.showSuccess = true
       this.successTitle = '登录成功'
-      this.successTip = '欢迎回来，' + userInfo.nickname + '，即将跳转到首页...'
-      this.successBtn = '去首页'
-      setTimeout(() => {
-        this.$router.push({ name: 'circle', params: { circleId: 1 } })
-      }, 1500)
+      const redirectPath = localStorage.getItem('redirectAfterLogin')
+      if (redirectPath) {
+        this.successTip = '欢迎回来，' + userInfo.nickname + '，即将返回之前的页面...'
+        this.successBtn = '返回'
+        localStorage.removeItem('redirectAfterLogin')
+        setTimeout(() => {
+          this.$router.push(redirectPath)
+        }, 1500)
+      } else {
+        this.successTip = '欢迎回来，' + userInfo.nickname + '，即将跳转到首页...'
+        this.successBtn = '去首页'
+        setTimeout(() => {
+          this.$router.push({ name: 'circle', params: { circleId: 1 } })
+        }, 1500)
+      }
     },
     handleRegister () {
       if (!this.registerForm.username || !this.registerForm.email ||
@@ -205,14 +215,28 @@ export default {
       document.getElementById('pdLogin').value = 'true'
       this.showSuccess = true
       this.successTitle = '注册成功'
-      this.successTip = '恭喜您注册成功，即将跳转到首页...'
-      this.successBtn = '去首页'
-      setTimeout(() => {
-        this.$router.push({ name: 'circle', params: { circleId: 1 } })
-      }, 1500)
+      const redirectPath = localStorage.getItem('redirectAfterLogin')
+      if (redirectPath) {
+        this.successTip = '恭喜您注册成功，即将返回之前的页面...'
+        this.successBtn = '返回'
+        localStorage.removeItem('redirectAfterLogin')
+        setTimeout(() => {
+          this.$router.push(redirectPath)
+        }, 1500)
+      } else {
+        this.successTip = '恭喜您注册成功，即将跳转到首页...'
+        this.successBtn = '去首页'
+        setTimeout(() => {
+          this.$router.push({ name: 'circle', params: { circleId: 1 } })
+        }, 1500)
+      }
     },
     handleSuccess () {
-      if (this.isLogin) {
+      const redirectPath = localStorage.getItem('redirectAfterLogin')
+      if (redirectPath) {
+        localStorage.removeItem('redirectAfterLogin')
+        this.$router.push(redirectPath)
+      } else if (this.isLogin) {
         this.$router.push({ name: 'circle', params: { circleId: 1 } })
       } else {
         this.switchTab(true)
