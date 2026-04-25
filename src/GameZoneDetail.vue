@@ -839,6 +839,16 @@ export default {
     }
   },
   methods: {
+    checkLogin () {
+      const isLogin = localStorage.getItem('isLogin') === 'true'
+      if (!isLogin) {
+        localStorage.setItem('redirectAfterLogin', this.$route.fullPath)
+        alert('请先登录后再进行此操作')
+        this.$router.push({ name: 'login' })
+        return false
+      }
+      return true
+    },
     switchSection (section) {
       this.activeSection = section
     },
@@ -855,6 +865,9 @@ export default {
       console.log('查看攻略:', strategy.title)
     },
     showRatingModal () {
+      if (!this.checkLogin()) {
+        return
+      }
       this.isShowRatingModal = true
       this.userRating = 0
       this.hoverRating = 0
@@ -878,6 +891,9 @@ export default {
       return texts[rating] || texts[0]
     },
     submitReview () {
+      if (!this.checkLogin()) {
+        return
+      }
       if (this.userRating === 0) {
         alert('请先选择评分')
         return
@@ -887,11 +903,12 @@ export default {
         return
       }
 
+      const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
       const newReview = {
         id: this.gameReviews.length + 1,
-        userId: 999,
-        userName: '当前用户',
-        userAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20current%20user%20character&image_size=square',
+        userId: userInfo.id || 999,
+        userName: userInfo.nickname || '当前用户',
+        userAvatar: userInfo.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20current%20user%20character&image_size=square',
         rating: this.userRating,
         content: this.userReview.content,
         images: [],
@@ -904,6 +921,9 @@ export default {
       alert('评价提交成功！感谢您的反馈')
     },
     showCreateTopicModal () {
+      if (!this.checkLogin()) {
+        return
+      }
       this.isShowCreateTopicModal = true
       this.newTopic = { tagType: 'normal', title: '', content: '' }
     },
@@ -911,6 +931,9 @@ export default {
       this.isShowCreateTopicModal = false
     },
     submitTopic () {
+      if (!this.checkLogin()) {
+        return
+      }
       if (!this.newTopic.title.trim()) {
         alert('请输入话题标题')
         return
@@ -920,6 +943,7 @@ export default {
         return
       }
 
+      const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
       const tagNames = {
         normal: '讨论',
         strategy: '攻略',
@@ -935,8 +959,8 @@ export default {
         images: [],
         tagType: this.newTopic.tagType,
         tagName: tagNames[this.newTopic.tagType],
-        authorName: '当前用户',
-        authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20current%20user%20character&image_size=square',
+        authorName: userInfo.nickname || '当前用户',
+        authorAvatar: userInfo.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20current%20user%20character&image_size=square',
         createdAt: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString().substring(0, 5),
         viewCount: 0,
         replyCount: 0,
@@ -948,6 +972,9 @@ export default {
       alert('话题发布成功！')
     },
     showCreateStrategyModal () {
+      if (!this.checkLogin()) {
+        return
+      }
       this.isShowCreateStrategyModal = true
       this.newStrategy = { type: 'beginner', title: '', excerpt: '', content: '' }
     },
@@ -955,6 +982,9 @@ export default {
       this.isShowCreateStrategyModal = false
     },
     submitStrategy () {
+      if (!this.checkLogin()) {
+        return
+      }
       if (!this.newStrategy.title.trim()) {
         alert('请输入攻略标题')
         return
@@ -964,6 +994,7 @@ export default {
         return
       }
 
+      const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
       const typeNames = {
         beginner: '新手入门',
         advanced: '进阶技巧',
@@ -980,8 +1011,8 @@ export default {
         cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=game%20strategy%20guide%20cover&image_size=square_hd',
         type: this.newStrategy.type,
         typeName: typeNames[this.newStrategy.type],
-        authorName: '当前用户',
-        authorAvatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20current%20user%20character&image_size=square',
+        authorName: userInfo.nickname || '当前用户',
+        authorAvatar: userInfo.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20current%20user%20character&image_size=square',
         createdAt: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString().substring(0, 5),
         viewCount: 0,
         likeCount: 0
@@ -999,6 +1030,9 @@ export default {
       return this.ratingDistribution[stars]
     },
     likeReview (review) {
+      if (!this.checkLogin()) {
+        return
+      }
       review.usefulCount++
       alert('感谢您的反馈！')
     }
