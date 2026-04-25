@@ -121,19 +121,18 @@
                 class="TopicItem" 
                 v-for="topic in favoriteTopics" 
                 :key="topic.id"
-                @click="viewTopic(topic)"
               >
-                <div class="TopicAvatar">
-                  <img :src="topic.authorAvatar" :alt="topic.authorName" />
+                <div class="TopicAvatar" @click.stop="goToUserProfileByAuthor(topic.authorName)">
+                  <img :src="topic.authorAvatar" :alt="topic.authorName" style="cursor: pointer;" />
                 </div>
                 <div class="TopicContent">
-                  <h4 class="TopicTitle">
+                  <h4 class="TopicTitle" @click="viewTopic(topic)" style="cursor: pointer;">
                     <span class="TopicTag" :class="topic.tagType">{{ topic.tagName }}</span>
                     {{ topic.title }}
                   </h4>
                   <p class="TopicExcerpt" v-if="topic.excerpt">{{ topic.excerpt }}</p>
                   <div class="TopicMeta">
-                    <span class="TopicAuthor">{{ topic.authorName }}</span>
+                    <span class="TopicAuthor" @click.stop="goToUserProfileByAuthor(topic.authorName)" style="cursor: pointer;">{{ topic.authorName }}</span>
                     <span class="TopicTime">{{ topic.createdAt }}</span>
                     <span class="TopicStats">
                       <span class="StatItem">
@@ -183,12 +182,12 @@
           </div>
           <div class="MessageList">
             <div class="MessageItem" v-for="message in messages" :key="message.id">
-              <div class="Message-Avatar">
-                <img :src="message.avatar" :alt="message.nickname" />
+              <div class="Message-Avatar" @click="goToUserProfileById(message.userId)">
+                <img :src="message.avatar" :alt="message.nickname" style="cursor: pointer;" />
               </div>
               <div class="Message-Content">
                 <div class="Message-Header">
-                  <span class="Message-Author">{{ message.nickname }}</span>
+                  <span class="Message-Author" @click="goToUserProfileById(message.userId)" style="cursor: pointer;">{{ message.nickname }}</span>
                   <span class="Message-Time">{{ message.createdAt }}</span>
                 </div>
                 <p class="Message-Text">{{ message.content }}</p>
@@ -366,6 +365,7 @@ export default {
       return [
         {
           id: 1,
+          userId: 1,
           nickname: '原神老玩家',
           avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20veteran%20player%20character&image_size=square',
           content: '攻略写得太棒了，学到了很多！',
@@ -373,6 +373,7 @@ export default {
         },
         {
           id: 2,
+          userId: 6,
           nickname: '萌新玩家',
           avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20newbie%20cute%20character&image_size=square',
           content: '请问那维莱特的圣遗物怎么搭配比较好？',
@@ -380,6 +381,7 @@ export default {
         },
         {
           id: 3,
+          userId: 3,
           nickname: '吃鸡大神',
           avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=avatar%20pro%20gamer%20shooter&image_size=square',
           content: '大佬，有空一起玩游戏啊！',
@@ -407,9 +409,11 @@ export default {
       }
 
       const currentUser = this.getCurrentUser()
+      const currentUserId = this.getCurrentUserId()
 
       const message = {
         id: this.messages.length + 1,
+        userId: currentUserId,
         nickname: currentUser.nickname,
         avatar: currentUser.avatar,
         content: this.newMessage.trim(),
@@ -435,10 +439,34 @@ export default {
       }
     },
     viewTopic (topic) {
-      console.log('查看话题:', topic.title)
+      if (topic.gameId && topic.id) {
+        this.$router.push({
+          name: 'GameTopicDetail',
+          params: { gameId: topic.gameId, topicId: topic.id }
+        })
+      }
     },
     goToUserProfile (user) {
       this.$router.push({ name: 'UserProfile', params: { userId: user.id } })
+    },
+    goToUserProfileById (userId) {
+      if (userId) {
+        this.$router.push({ name: 'UserProfile', params: { userId: userId } })
+      }
+    },
+    getCurrentUserId () {
+      const userInfo = localStorage.getItem('userInfo')
+      if (userInfo) {
+        const info = JSON.parse(userInfo)
+        return info.id || 999
+      }
+      return 999
+    },
+    goToUserProfileByAuthor (authorName) {
+      const user = this.sampleUsers.find(u => u.nickname === authorName)
+      if (user) {
+        this.$router.push({ name: 'UserProfile', params: { userId: user.id } })
+      }
     }
   },
   created () {
