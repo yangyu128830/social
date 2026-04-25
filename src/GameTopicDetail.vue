@@ -1,9 +1,9 @@
 <template>
   <div id="GameTopicDetail" class="GameTopicDetail">
     <div class="TopicDetail-Header bgWhite">
-      <router-link class="BackBtn" :to="{ name: 'GameDetail', params: { gameId: gameId } }">
+      <router-link class="BackBtn" :to="backRoute">
         <span class="BackIcon"></span>
-        返回{{ gameInfo.name }}
+        {{ backText }}
       </router-link>
     </div>
 
@@ -226,6 +226,7 @@ export default {
       isLiked: false,
       replyContent: '',
       replyToComment: null,
+      fromPage: '',
       gameInfo: {
         id: 1,
         name: '原神',
@@ -563,11 +564,24 @@ export default {
       return this.topics
         .filter(t => t.gameId === this.gameId && t.id !== this.topicId)
         .slice(0, 5)
+    },
+    backRoute () {
+      if (this.fromPage === 'GameZone') {
+        return { name: 'GameZone' }
+      }
+      return { name: 'GameDetail', params: { gameId: this.gameId } }
+    },
+    backText () {
+      if (this.fromPage === 'GameZone') {
+        return '返回游戏专区'
+      }
+      return `返回${this.gameInfo.name}`
     }
   },
   created: function () {
     this.gameId = parseInt(this.$route.params.gameId) || 1
     this.topicId = parseInt(this.$route.params.topicId) || 1
+    this.fromPage = this.$route.query.from || ''
     this.loadTopicData()
     this.loadGameInfo()
   },
@@ -575,6 +589,7 @@ export default {
     '$route.params': function (newParams) {
       this.gameId = parseInt(newParams.gameId) || 1
       this.topicId = parseInt(newParams.topicId) || 1
+      this.fromPage = this.$route.query.from || ''
       this.loadTopicData()
       this.loadGameInfo()
     }

@@ -869,7 +869,7 @@ export default {
       console.log('查看话题:', topic.title)
     },
     goToTopicDetail (topic) {
-      this.$router.push({ name: 'GameTopicDetail', params: { gameId: topic.gameId, topicId: topic.id } })
+      this.$router.push({ name: 'GameTopicDetail', params: { gameId: topic.gameId, topicId: topic.id }, query: { from: 'GameZone' } })
     },
     showCreateTopicModal () {
       if (!this.selectedGame) {
