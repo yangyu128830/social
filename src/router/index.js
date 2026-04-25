@@ -8,6 +8,7 @@ import LoginRegister from '@/LoginRegister'
 import GameZone from '@/GameZone'
 import GameDetail from '@/GameDetail'
 import GameTopicDetail from '@/GameTopicDetail'
+import UserProfile from '@/UserProfile'
 
 Vue.use(Router)
 
@@ -103,6 +104,15 @@ export default new Router({
       component: GameTopicDetail,
       meta: {
         title: '话题详情',
+        keepAlive: false
+      }
+    },
+    {
+      path: '/user/:userId',
+      name: 'UserProfile',
+      component: UserProfile,
+      meta: {
+        title: '用户主页',
         keepAlive: false
       }
     }
